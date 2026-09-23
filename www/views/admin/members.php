@@ -59,7 +59,13 @@
                     <tr>
                         <td><?= e($member['name']) ?></td>
                         <td><?= e($member['email']) ?></td>
-                        <td><?= e($member['cell']) ?></td>
+                        <td>
+                            <?php if(!isset($member['cell'])): ?>
+                                <?= 'Not Provided' ?>
+                            <?php else: ?>
+                                <?= e($member['cell']) ?>
+                            <?php endif; ?>
+                        </td>
                         <td><?= e($member['plan']) ?></td>
                         <td><?= e($member['enrolled']) ?></td>
                         <td><?= e($member['plays']) ?></td>

@@ -8,12 +8,6 @@ $members = [
     ['name' => 'Sam Okafor', 'email' => 'sam.okafor@example.com', 'cell' => '780-555-0110', 'plan' => 'Standard', 'enrolled' => '2026-03-30', 'plays' => 3],
 ];
 
-foreach($members as $member) {
-    if(!isset($member['cell'])) {
-        $member['cell'] = 'Not Provided';
-    }
-}
-
 view('admin/members', [
     'page_title' => $page_title,
     'stylesheet' => '/styles/admin.css',
