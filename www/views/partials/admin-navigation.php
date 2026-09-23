@@ -1,9 +1,7 @@
 <nav class="admin-nav">
-    <div>MeepleMatchups Admin Portal</div>
-    <div>
-        <a href="/admin/dashboard">Dashboard</a>
-        <a href="/admin/members">Member Data</a>
-        <a hre="/admin/venues">Venue Listings</a>
-        <a hre="/admin">Log Out</a>
-    </div>
+    <p>MeepleMatchups Admin Portal</p>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/members">Member Data</a>
+    <a href="/admin/venues">Venue Listings</a>
+    <a href="/admin">Log Out</a>
 </nav>
