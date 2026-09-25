@@ -61,7 +61,7 @@
                         <td><?= e($member['email']) ?></td>
                         <td>
                             <?php if(!isset($member['cell'])): ?>
-                                <?= 'Not Provided' ?>
+                                <?= e('Not Provided') ?>
                             <?php else: ?>
                                 <?= e($member['cell']) ?>
                             <?php endif; ?>
