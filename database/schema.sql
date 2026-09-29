@@ -67,7 +67,7 @@ CREATE INDEX idx_venues_province ON venues (province);
 --
 -- ===========================================================================
 
-CREATE TABLE adminstrators (
+CREATE TABLE administrators (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,
     email          TEXT NOT NULL UNIQUE COLLATE NOCASE,
     digest         TEXT NOT NULL,
