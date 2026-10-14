@@ -2,7 +2,7 @@
 
 $page_title = 'Dashboard: MeepleMatchups Admin Portal';
 
-$preivous_login = 'Semptember 20, 2026, 9:47PM MDT';
+$previous_login = 'September 20, 2026, 9:47PM MDT';
 
 $plays_this_month = 40;
 $plays_last_month = 50;
@@ -32,7 +32,7 @@ $top_games = [
 view('admin/dashboard', [
     'page_title' => $page_title,
     'stylesheet' => '/styles/admin.css',
-    'previous_login' => $preivous_login,
+    'previous_login' => $previous_login,
     'plays_this_month' => $plays_this_month,
     'plays_last_month' => $plays_last_month,
     'avg_standard' => $avg_plays_per_standard_member,
@@ -42,4 +42,3 @@ view('admin/dashboard', [
 ]);
 
 
-?>

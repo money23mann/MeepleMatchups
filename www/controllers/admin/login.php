@@ -11,4 +11,3 @@ view('admin/login', [
     'error_message' => $error_message,
 ]);
 
-?>

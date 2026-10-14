@@ -14,4 +14,3 @@ view('admin/members', [
     'members' => $members,
 ]);
 
-?>
