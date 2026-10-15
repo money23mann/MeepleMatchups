@@ -45,23 +45,26 @@
 
         <h2>Plays by day of week (all-time)</h2>
         <table>
-
             <thead>
                 <tr>
                     <th>Day</th>
                     <th>Plays</th>
+                    <th>Chart</th>
                 </tr>
             </thead>
-
             <tbody>
                 <?php foreach($days_of_week as $day): ?>
                     <tr>
-                        <td><?= e($day['label']) ?></td>
-                        <td><?= e($day['count']) ?></td>
+                        <td><?= e($day['day']) ?></td>
+                        <td><?= e($day['play_count']) ?></td>
+                        <td>
+                            <span class="bar-track">
+                                <span class="bar-fill" style="--pct: <?= e($day['pct']) ?>"></span>
+                            </span>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
-
         </table>
 
         <h2>Top 5 games this month</h2>
@@ -71,18 +74,22 @@
                 <tr>
                     <th>Game</th>
                     <th>Plays</th>
+                    <th>Chart</th>
                 </tr>
             </thead>
-
             <tbody>
                 <?php foreach ($top_games as $game): ?>
                     <tr>
                         <td><?= e($game['title']) ?></td>
-                        <td><?= e($game['count']) ?></td>
+                        <td><?= e($game['play_count']) ?></td>
+                        <td>
+                            <span class="bar-track">
+                                <span class="bar-fill" style="--pct: <?= e($game['pct']) ?>"></span>
+                            </span>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
-
         </table>
     </main>
 </body>

@@ -98,3 +98,15 @@ button:hover {
 ul {
   padding-left: 1.25rem;
 }
+
+.bar-track {
+    display: block;
+    background: #eee;
+}
+
+.bar-fill {
+    display: block;
+    height: 1.25rem;
+    width: calc(var(--pct) * 1%);
+    background: #4a7;
+}
