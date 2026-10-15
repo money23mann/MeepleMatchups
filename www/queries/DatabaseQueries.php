@@ -105,4 +105,45 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
 
+    public function venues_by_province() {
+
+        $sql = <<<SQL
+            SELECT id, name, province
+            FROM venues
+            ORDER BY province, name
+        SQL;
+
+        return $this->db_helper->run($sql)->fetchAll();
+    }
+
+    public function venue_by_id(int $venue_id) {
+
+        $sql = <<<SQL
+            SELECT id, name
+            FROM venues
+            WHERE id = :venue_id;
+        SQL;
+
+        $params = [':venue_id' => $venue_id];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
+
+    public function featured_games_for_venue(int $venue_id) {
+
+        $sql = <<<SQL
+            SELECT g.id, g.title
+            FROM featured_games fg
+            INNER JOIN games g ON g.id = fg.game_id
+            WHERE fg.venue_id = :venue_id
+            ORDER BY title;
+        SQL;
+
+        $params = [':venue_id' => $venue_id];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
+
+
+
 }

@@ -5,9 +5,10 @@
  * @var string $page_title
  * @var string $stylesheet
  * @var array $venues_by_province
- * @var int $selected_venue_id
- * @var string $selected_venue_name
+ * @var ?int $selected_venue_id
+ * @var ?string $selected_venue_name
  * @var array $featured_games
+ * @var string $flash_message
  */
 ?>
 
@@ -41,35 +42,40 @@
 
         <?php endforeach; ?>
 
-        <h2><?= e($selected_venue_name) ?></h2>
+        <?php if(isset($selected_venue_id)): ?>
 
-        <!-- Can't simply do isset($featured_games) because that only checks that it exists, not whether they array contains anything -->
-        <?php if (isset($featured_games[0])): ?>
-            
-            <ul>
-                <?php foreach ($featured_games as $game): ?>
-                    <li>
-                        <?= e($game) ?>
-                        (
-                        <em><a href="/admin/venues/remove?venue=<?= e($selected_venue_id) ?>&game=<?= e($game) ?>">Remove</a></em>
-                        )
-                    </li>
-                <?php endforeach; ?>
-            </ul>
+            <h2><?= e($selected_venue_name) ?></h2>
 
-        <?php else: ?>
+            <!-- Can't simply do isset($featured_games) because that only checks that it exists, not whether they array contains anything -->
+            <?php if (isset($featured_games[0])): ?>
+                
+                <ul>
+                    <?php foreach ($featured_games as $game): ?>
+                        <li>
+                            <?= e($game['title']) ?>
+                            (
+                            <em><a href="/admin/venues/remove?venue=<?= e($selected_venue_id) ?>&game=<?= e($game) ?>">Remove</a></em>
+                            )
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
 
-            <p>No games featured at this venue.</p>
+            <?php else: ?>
+
+                <p>No games featured at this venue.</p>
+
+            <?php endif; ?>
+
+            <form method="post" action="/admin/venues/add">
+                <input type="hidden" name="venue" value="<?= e($selected_venue_id) ?>">
+                <label for="game_title">Add a featured game</label>
+                <input type="text" id="game_title" name="game_title">
+                <button type="submit">Add</button>
+            </form>
 
         <?php endif; ?>
 
-        <form method="post" action="/admin/venues/add">
-            <input type="hidden" name="venue" value="<?= e($selected_venue_id) ?>">
-            <label for="game_title">Add a featured game</label>
-            <input type="text" id="game_title" name="game_title">
-            <button type="submit">Add</button>
-        </form>
-        
     </main>
+
 </body>
 </html>
