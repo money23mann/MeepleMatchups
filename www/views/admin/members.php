@@ -43,7 +43,8 @@
 
             <thead>
                 <tr>
-                    <th><a href="/admin/members?sort=asc">Name ↑</a> / <a href="/admin/members?sort=desc">↓</a></th>
+                    <th>#</th>
+                    <th>Name <a href="/admin/members?sort=asc">▲</a> / <a href="/admin/members?sort=desc">▼</a></th>
                     <th>Email</th>
                     <th>Cell</th>
                     <th>Plan</th>
@@ -54,23 +55,25 @@
             
             <tbody>
 
-                <?php foreach ($members as $member): ?>
+                <?php $entry_counter = 1; ?>
+                <?php foreach ($members as $member_row): ?>
 
                     <tr>
-                        <td><?= e($member['name']) ?></td>
-                        <td><?= e($member['email']) ?></td>
+                        <td><?= e($entry_counter) ?></td>
+                        <td><?= e($member_row['name']) ?></td>
+                        <td><?= e($member_row['email']) ?></td>
                         <td>
-                            <?php if(!isset($member['cell'])): ?>
+                            <?php if(!isset($member_row['cell'])): ?>
                                 <?= e('Not Provided') ?>
                             <?php else: ?>
-                                <?= e($member['cell']) ?>
+                                <?= e($member_row['cell']) ?>
                             <?php endif; ?>
                         </td>
-                        <td><?= e($member['plan']) ?></td>
-                        <td><?= e($member['enrolled']) ?></td>
-                        <td><?= e($member['plays']) ?></td>
+                        <td><?= e($member_row['plan']) ?></td>
+                        <td><?= e($member_row['enrolled_on']) ?></td>
+                        <td><?= e($member_row['total_plays']) ?></td>
                     </tr>
-
+                    <?php $entry_counter++; ?>
                 <?php endforeach; ?>
 
             </tbody>

@@ -1,12 +1,11 @@
 <?php
 
+require path_to('queries/DatabaseQueries.php');
+$queries = new DatabaseQueries();
+
 $page_title = "Member Data: MeepleMatchups Admin Portal";
 
-$members = [
-    ['name' => 'Jordan Lee', 'email' => 'jordan.lee@example.com', 'cell' => '403-555-0142', 'plan' => 'Standard', 'enrolled' => '2026-01-14', 'plays' => 8],
-    ['name' => 'Priya Nair', 'email' => 'priya.nair@example.com', 'cell' => null, 'plan' => 'Premium', 'enrolled' => '2025-11-02', 'plays' => 21],
-    ['name' => 'Sam Okafor', 'email' => 'sam.okafor@example.com', 'cell' => '780-555-0110', 'plan' => 'Standard', 'enrolled' => '2026-03-30', 'plays' => 3],
-];
+$members = $queries->all_members_data();
 
 view('admin/members', [
     'page_title' => $page_title,

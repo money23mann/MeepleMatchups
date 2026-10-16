@@ -165,7 +165,7 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
 
-    public function find_game_by_id(string $game_id) {
+    public function find_game_by_id(int $game_id) {
 
         $sql = <<<SQL
             SELECT title
@@ -224,6 +224,28 @@ class DatabaseQueries
         ];
 
         $this->db_helper->run($sql, $params);
+    }
+
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+
+    public function all_members_data() {
+
+        $sql = <<<SQL
+            SELECT m.first_name || ' ' || m.last_name AS "name",
+                m.email AS "email",
+                m.cell_phone AS "cell",
+                m.plan AS "plan",
+                m.enrolled_on AS "enrolled_on",
+                COUNT(pp.play_id) AS "total_plays"
+            FROM members m
+            LEFT JOIN play_players pp ON pp.member_id = m.id
+            GROUP BY m.id
+            ORDER BY name COLLATE NOCASE ASC;
+        SQL;
+
+        return $this->db_helper->run($sql)->fetchAll();
     }
 
 
