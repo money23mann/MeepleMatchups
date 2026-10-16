@@ -44,9 +44,12 @@
 
         <?php if(isset($selected_venue_id)): ?>
 
-            <h2><?= e($selected_venue_name) ?></h2>
+            <h2>Featured games at "<?= e($selected_venue_name) ?>"</h2>
 
-            <!-- Can't simply do isset($featured_games) because that only checks that it exists, not whether they array contains anything -->
+            <?php if (!empty($flash_message)): ?>
+                <p><?= e($flash_message) ?></p>
+            <?php endif; ?>
+
             <?php if (isset($featured_games[0])): ?>
                 
                 <ul>
@@ -54,22 +57,22 @@
                         <li>
                             <?= e($game['title']) ?>
                             (
-                            <em><a href="/admin/venues/remove?venue=<?= e($selected_venue_id) ?>&game=<?= e($game) ?>">Remove</a></em>
+                            <em><a href="/admin/venues/remove?venue=<?= e($selected_venue_id) ?>&amp;game=<?= e($game['id']) ?>">Remove</a></em>
                             )
                         </li>
                     <?php endforeach; ?>
                 </ul>
 
             <?php else: ?>
-
                 <p>No games featured at this venue.</p>
-
             <?php endif; ?>
 
             <form method="post" action="/admin/venues/add">
                 <input type="hidden" name="venue" value="<?= e($selected_venue_id) ?>">
+
                 <label for="game_title">Add a featured game</label>
                 <input type="text" id="game_title" name="game_title">
+                
                 <button type="submit">Add</button>
             </form>
 

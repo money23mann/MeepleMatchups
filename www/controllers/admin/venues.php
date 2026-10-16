@@ -45,19 +45,16 @@ $selected_venue_featured_games = [];
 $user_input_venue = $_GET['venue'] ?? '';
 
 $requested_venue = filter_var($user_input_venue, FILTER_VALIDATE_INT, [
-    'options' => ['min-range' => 1, 'max-range' => 100]
+    'options' => ['min_range' => 1, 'max_range' => 100]
 ]);
 
 if($requested_venue !== false) {
-
     $selected_venue_rows = $queries->venue_by_id($requested_venue);
 
-    if(isset($selected_venue_rows[0])){
-        $selected_venue_id = $selected_venue_rows[0]['id'];
-        $selected_venue_name = $selected_venue_rows[0]['name'];
+    $selected_venue_id = $selected_venue_rows[0]['id'];
+    $selected_venue_name = $selected_venue_rows[0]['name'];
 
-        $selected_venue_featured_games = $queries->featured_games_for_venue($selected_venue_id);
-    }
+    $selected_venue_featured_games = $queries->featured_games_for_venue($selected_venue_id);
 }
 
 $flash_message = $_SESSION['flash_message'] ?? '';

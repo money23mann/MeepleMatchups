@@ -105,6 +105,10 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
 
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+
     public function venues_by_province() {
 
         $sql = <<<SQL
@@ -142,6 +146,49 @@ class DatabaseQueries
         $params = [':venue_id' => $venue_id];
 
         return $this->db_helper->run($sql, $params)->fetchAll();
+    }
+
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+
+    public function find_game_by_title(string $title) {
+
+        $sql = <<<SQL
+            SELECT id, title
+            FROM games
+            WHERE title = :title
+        SQL;
+
+        $params = [':title' => $title];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
+
+    public function find_featured_game(int $venue_id, int $game_id) {
+
+        $sql = <<<SQL
+            SELECT venue_id 
+            FROM featured_games
+            WHERE venue_id = :venue_id 
+            AND game_id = :game_id
+        SQL;
+
+        $params = [':venue_id' => $venue_id, ':game_id' => $game_id];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
+
+    public function add_game(int $venue_id, int $game_id) {
+
+        $sql = <<<SQL
+            INSERT INTO featured_games (venue_id, game_id)
+            VALUES (:venue_id, :game_id)
+        SQL;
+
+        $params = [':venue_id' => $venue_id, ':game_id' => $game_id];
+
+        $this->db_helper->run($sql, $params);
     }
 
 
