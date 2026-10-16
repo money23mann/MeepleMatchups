@@ -23,5 +23,6 @@ $router->add('GET','/admin/dashboard','admin/dashboard.php');
 $router->add('GET','/admin/members','admin/members.php');
 
 $router->add('GET','/admin/venues','admin/venues.php');
-$router->add('POST','/admin/venues/add','admin/venues-add.php');
+$router->add('POST','/admin/venues/add','admin/venues-add.php'); // For adding featured games to venue using a methd="post" form
+$router->add('GET','/admin/venues/remove','admin/venues-remove.php'); // For removing featured games from venue using hyperlink (url)
 

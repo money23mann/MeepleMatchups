@@ -165,6 +165,19 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
 
+    public function find_game_by_id(string $game_id) {
+
+        $sql = <<<SQL
+            SELECT title
+            FROM games
+            WHERE id = :game_id;
+        SQL;
+
+        $params = [':game_id' => $game_id];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
+
     public function find_featured_game(int $venue_id, int $game_id) {
 
         $sql = <<<SQL
@@ -174,7 +187,10 @@ class DatabaseQueries
             AND game_id = :game_id
         SQL;
 
-        $params = [':venue_id' => $venue_id, ':game_id' => $game_id];
+        $params = [
+            ':venue_id' => $venue_id, 
+            ':game_id' => $game_id
+        ];
 
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
@@ -186,7 +202,26 @@ class DatabaseQueries
             VALUES (:venue_id, :game_id)
         SQL;
 
-        $params = [':venue_id' => $venue_id, ':game_id' => $game_id];
+        $params = [
+            ':venue_id' => $venue_id, 
+            ':game_id' => $game_id
+        ];
+
+        $this->db_helper->run($sql, $params);
+    }
+
+    public function remove_game(int $venue_id, int $game_id) {
+
+        $sql = <<<SQL
+            DELETE FROM featured_games
+            WHERE venue_id = :venue_id
+            AND game_id = :game_id
+        SQL;
+
+        $params = [
+            ':venue_id' => $venue_id, 
+            ':game_id' => $game_id
+        ];
 
         $this->db_helper->run($sql, $params);
     }
