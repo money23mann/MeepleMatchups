@@ -230,7 +230,11 @@ class DatabaseQueries
     // -----------------------------------------------------------------------------------------------------
     // -----------------------------------------------------------------------------------------------------
 
-    public function all_members() {
+    public function members_filtered_and_sorted(string $plan_filter, string $sorting_direction) {
+
+        $add_filter = $plan_filter === '' ? '' : "WHERE m.plan = :plan_filter";
+
+        $sorting_direction = $sorting_direction === 'asc' ? 'ASC' : 'DESC';
 
         $sql = <<<SQL
             SELECT m.first_name || ' ' || m.last_name AS "name",
@@ -241,30 +245,12 @@ class DatabaseQueries
                 COUNT(pp.play_id) AS "total_plays"
             FROM members m
             LEFT JOIN play_players pp ON pp.member_id = m.id
+            $add_filter
             GROUP BY m.id
-            ORDER BY name COLLATE NOCASE ASC;
+            ORDER BY name COLLATE NOCASE $sorting_direction;
         SQL;
 
-        return $this->db_helper->run($sql)->fetchAll();
-    }
-
-    public function filtered_members_by_plan(string $plan) {
-
-        $sql = <<<SQL
-            SELECT m.first_name || ' ' || m.last_name AS "name",
-                m.email AS "email",
-                m.cell_phone AS "cell",
-                m.plan AS "plan",
-                m.enrolled_on AS "enrolled_on",
-                COUNT(pp.play_id) AS "total_plays"
-            FROM members m
-            LEFT JOIN play_players pp ON pp.member_id = m.id
-            WHERE m.plan = :plan_filter
-            GROUP BY m.id
-            ORDER BY name COLLATE NOCASE ASC;
-        SQL;
-
-        $params = [':plan_filter' => $plan];
+        $params = $plan_filter === '' ? [] : [':plan_filter' => $plan_filter];
 
         return $this->db_helper->run($sql, $params)->fetchAll();
     }

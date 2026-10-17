@@ -5,7 +5,11 @@
  * @var string $page_title
  * @var string $stylesheet
  * @var string $selected_plan
+ * @var string $sorting_direction
  * @var array $members
+ * @var string $arrow
+ * @var string $url
+ * @var string $sort_indicator_header
  */
 ?>
 
@@ -36,16 +40,20 @@
                 <option value="premium" <?php if($selected_plan === 'premium'): ?>selected<?php endif;?>>Premium</option>
             </select>
 
+            <input type="hidden" name="sort" value="<?= e($sorting_direction) ?>">
+
             <button type="submit">Apply Filter</button>
 
         </form>
+
+        <h2><small><em><?= e($sort_indicator_header) ?></em></small></h2>
 
         <table>
 
             <thead>
                 <tr>
                     <th>#</th>
-                    <th>Name <a href="/admin/members?sort=asc">▲</a> / <a href="/admin/members?sort=desc">▼</a></th>
+                    <th><a href="<?= e($url) ?>">Name <?= e($arrow) ?></a></th>
                     <th>Email</th>
                     <th>Cell</th>
                     <th>Plan</th>

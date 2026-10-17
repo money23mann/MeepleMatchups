@@ -45,7 +45,6 @@ $page_title = 'Dashboard: MeepleMatchups Admin Portal';
 $previous_login = 'September 20, 2026, 9:47PM MDT';
 
 $month_rows = $queries->plays_this_month_vs_last_month($this_month, $last_month);
-
 $plays_this_month = $month_rows[0]['this_month'];
 $plays_last_month = $month_rows[0]['last_month'];
 
@@ -53,7 +52,6 @@ $plays_last_month = $month_rows[0]['last_month'];
 $plan_rows = $queries->avg_plays_per_plan($this_month);
 $avg_plays_per_standard_member = 0;
 $avg_plays_per_premium_member = 0;
-
 foreach($plan_rows as $row){
     if($row['plan'] === 'standard') {
         $avg_plays_per_standard_member = $row['avg_plays'];

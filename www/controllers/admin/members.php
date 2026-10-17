@@ -3,35 +3,73 @@
 require path_to('queries/DatabaseQueries.php');
 $queries = new DatabaseQueries();
 
-function get_members(object $queries, string $selected_plan_filter) {
+function member_display_with_or_without_filter(object $queries, string $sorting_direction): array {
 
-    // Ideally don't want to hit the database unnecessarily so we use conditionals to see which query method to run
-    // Rather than running both query methods and then seeing what results to return
-    // First we check, then run appropriate query, and return results for that query
+    $filters = ['standard', 'premium']; // Valid filters
 
-    if($selected_plan_filter === '') {
-        return $queries->all_members();
+    $plan_to_filter_on = $_GET['plan'] ?? '';
+
+    // '' means All members
+    $selected_plan_filter = in_array($plan_to_filter_on, $filters, true) ? $plan_to_filter_on : '';
+
+    $members = $queries->members_filtered_and_sorted($selected_plan_filter, $sorting_direction);
+
+    return [$selected_plan_filter, $members];
+
+}
+
+function get_sorting_direction(): string {
+
+    $sort_direction = $_GET['sort'] ?? 'asc';
+
+    if($sort_direction !== 'asc' && $sort_direction !== 'desc') {
+        $sort_direction = 'asc';
     }
 
-    return $queries->filtered_members_by_plan($selected_plan_filter);
+    return $sort_direction;
+}
+
+function next_dir(string $sort_direction) {
+    return $sort_direction === 'asc' ? 'desc' : 'asc';
+}
+
+function arrow(string $sort_direction) {
+    return $sort_direction === 'asc' ? '▲' : '▼';
 }
 
 $page_title = "Member Data: MeepleMatchups Admin Portal";
 
-$filters = ['standard', 'premium']; // Valid filters
+$sorting_direction = get_sorting_direction();
+$result = member_display_with_or_without_filter($queries, $sorting_direction);
 
-$plan_to_filter_on = $_GET['plan'] ?? '';
+$selected_plan_filter = $result[0];
+$members = $result[1];
 
-// '' means All members
-$selected_plan_filter = in_array($plan_to_filter_on, $filters, true) ? $plan_to_filter_on : '';
+$next_name_dir = next_dir($sorting_direction);
+$arrow = arrow($sorting_direction);
 
-$members_to_display = get_members($queries, $selected_plan_filter);
+$sort_link_params = [
+    'plan' => $selected_plan_filter,
+    'sort' => $next_name_dir,
+];
+$href = '/admin/members?';
+$query_strings = http_build_query($sort_link_params);
+$complete_url = $href . $query_strings;
 
+$possible_headings = [
+    'asc' => 'A to Z',
+    'desc' => 'Z to A',
+];
+$heading = "Sorted by name {$possible_headings[$sorting_direction]}";
 
 view('admin/members', [
     'page_title' => $page_title,
     'stylesheet' => '/styles/admin.css',
     'selected_plan' => $selected_plan_filter,
-    'members' => $members_to_display,
+    'sorting_direction' => $sorting_direction,
+    'members' => $members,
+    'arrow' => $arrow,
+    'url' => $complete_url,
+    'sort_indicator_header' => $heading,
 ]);
 
