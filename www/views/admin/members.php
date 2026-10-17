@@ -4,6 +4,7 @@
 /**
  * @var string $page_title
  * @var string $stylesheet
+ * @var string $selected_plan
  * @var array $members
  */
 ?>
@@ -31,11 +32,11 @@
 
             <select id="plan" name="plan">
                 <option value="">All</option>
-                <option value="standard">Standard</option>
-                <option value="premium">Premium</option>
+                <option value="standard" <?php if($selected_plan === 'standard'): ?>selected<?php endif;?>>Standard</option>
+                <option value="premium" <?php if($selected_plan === 'premium'): ?>selected<?php endif;?>>Premium</option>
             </select>
 
-            <button type="submit">Apply</button>
+            <button type="submit">Apply Filter</button>
 
         </form>
 

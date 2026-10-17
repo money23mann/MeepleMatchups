@@ -230,7 +230,7 @@ class DatabaseQueries
     // -----------------------------------------------------------------------------------------------------
     // -----------------------------------------------------------------------------------------------------
 
-    public function all_members_data() {
+    public function all_members() {
 
         $sql = <<<SQL
             SELECT m.first_name || ' ' || m.last_name AS "name",
@@ -246,6 +246,27 @@ class DatabaseQueries
         SQL;
 
         return $this->db_helper->run($sql)->fetchAll();
+    }
+
+    public function filtered_members_by_plan(string $plan) {
+
+        $sql = <<<SQL
+            SELECT m.first_name || ' ' || m.last_name AS "name",
+                m.email AS "email",
+                m.cell_phone AS "cell",
+                m.plan AS "plan",
+                m.enrolled_on AS "enrolled_on",
+                COUNT(pp.play_id) AS "total_plays"
+            FROM members m
+            LEFT JOIN play_players pp ON pp.member_id = m.id
+            WHERE m.plan = :plan_filter
+            GROUP BY m.id
+            ORDER BY name COLLATE NOCASE ASC;
+        SQL;
+
+        $params = [':plan_filter' => $plan];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
     }
 
 
