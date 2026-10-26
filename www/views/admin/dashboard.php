@@ -11,6 +11,7 @@
  * @var float $avg_premium
  * @var array $days_of_week
  * @var array $top_games
+ * @var array $who
  */
 ?>
 

@@ -1,13 +1,16 @@
 <?php
 
 $page_title = 'MeepleMatchups Admin Portal';
-$old_email = '';
-$error_message = null;
+
+$flash_message = $_SESSION['flash_message'] ?? '';
+$flash_email = $_SESSION['flash_email'] ?? '';
+
+unset($_SESSION['flash_message'], $_SESSION['flash_email']);
 
 view('admin/login', [
     'page_title' => $page_title,
     'stylesheet' => '/styles/admin.css',
-    'old_email' => $old_email,
-    'error_message' => $error_message,
+    'email' => $flash_email,
+    'error_message' => $flash_message,
 ]);
 

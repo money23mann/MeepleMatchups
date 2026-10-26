@@ -3,7 +3,7 @@
 /**
  * @var string $page_title
  * @var string $stylesheet
- * @var string $old_email
+ * @var string $email
  * @var ?string $error_message
  */
 ?>
@@ -29,7 +29,7 @@
         <form method="post" action="/admin">
 
            <label for="email">Email</label>
-           <input type="text" id="email" name="email" placeholder="example@email.com" value="<?= e($old_email) ?>">
+           <input type="text" id="email" name="email" placeholder="example@email.com" value="<?= e($email) ?>">
 
             <label for="password">Password</label>
             <input type="password" id="password" name="password">

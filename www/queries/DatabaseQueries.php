@@ -255,6 +255,25 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
 
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+
+    public function administrator_by_email(string $email) {
+
+        $sql = <<<SQL
+            SELECT id, email, digest
+            FROM administrators
+            WHERE email = :email
+        SQL;
+
+        $params = [':email' => $email];
+
+        $rows = $this->db_helper->run($sql, $params)->fetchAll();
+
+        return $rows[0] ?? null;
+    }
+
 
 
 }

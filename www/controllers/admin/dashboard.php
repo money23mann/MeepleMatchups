@@ -64,6 +64,8 @@ $weekday_plays_rows = $queries->plays_by_weekday();
 
 $top_games_rows = $queries->top_games_this_month($this_month);
 
+$who = $_SESSION['authorized'];
+
 view('admin/dashboard', [
     'page_title' => $page_title,
     'stylesheet' => '/styles/admin.css',
@@ -74,6 +76,7 @@ view('admin/dashboard', [
     'avg_premium' => $avg_plays_per_premium_member,
     'days_of_week' => add_bar_percentages($weekday_plays_rows),
     'top_games' => add_bar_percentages($top_games_rows),
+    'who' => $who,
 ]);
 
 
