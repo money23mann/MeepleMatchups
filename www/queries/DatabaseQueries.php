@@ -53,7 +53,7 @@ class DatabaseQueries
             LEFT JOIN play_players pp ON pp.member_id = m.id
             LEFT JOIN plays p ON p.id = pp.play_id
             AND strftime('%Y-%m', p.played_on) = :month
-            GROUP BY m.plan;
+            GROUP BY m.plan
         SQL;
 
         $params = [':month' => $month];
@@ -77,7 +77,7 @@ class DatabaseQueries
             FROM days
             LEFT JOIN plays ON strftime('%w', plays.played_on) = days.num
             GROUP BY days.num
-            ORDER BY days.num;
+            ORDER BY days.num
         SQL;
 
         return $this->db_helper->run($sql)->fetchAll();
@@ -97,7 +97,7 @@ class DatabaseQueries
             FROM monthly
             WHERE play_count >= COALESCE(
             (SELECT play_count FROM monthly ORDER BY play_count DESC LIMIT 1 OFFSET 4), 0)
-            ORDER BY play_count DESC, title ASC;
+            ORDER BY play_count DESC, title ASC
         SQL;
 
         $params = [':month' => $month];
@@ -125,7 +125,7 @@ class DatabaseQueries
         $sql = <<<SQL
             SELECT id, name
             FROM venues
-            WHERE id = :venue_id;
+            WHERE id = :venue_id
         SQL;
 
         $params = [':venue_id' => $venue_id];
@@ -140,7 +140,7 @@ class DatabaseQueries
             FROM featured_games fg
             INNER JOIN games g ON g.id = fg.game_id
             WHERE fg.venue_id = :venue_id
-            ORDER BY title;
+            ORDER BY title
         SQL;
 
         $params = [':venue_id' => $venue_id];
@@ -170,7 +170,7 @@ class DatabaseQueries
         $sql = <<<SQL
             SELECT title
             FROM games
-            WHERE id = :game_id;
+            WHERE id = :game_id
         SQL;
 
         $params = [':game_id' => $game_id];
@@ -247,7 +247,7 @@ class DatabaseQueries
             LEFT JOIN play_players pp ON pp.member_id = m.id
             $add_filter
             GROUP BY m.id
-            ORDER BY name COLLATE NOCASE $sorting_direction;
+            ORDER BY name COLLATE NOCASE $sorting_direction
         SQL;
 
         $params = $plan_filter === '' ? [] : [':plan_filter' => $plan_filter];
@@ -274,6 +274,32 @@ class DatabaseQueries
         return $rows[0] ?? null;
     }
 
+    public function record_login(int $admin_id, string $now_utc) {
+
+        $sql = <<<SQL
+            UPDATE administrators
+            SET previous_login = current_login,
+                current_login = :now_utc
+            WHERE id = :admin_id
+        SQL;
+
+        $params = [':now_utc' => $now_utc, ':admin_id' => $admin_id];
+
+        $this->db_helper->run($sql, $params);
+    }
+
+    public function previous_login_for_administrator(int $admin_id) {
+
+        $sql = <<<SQL
+            SELECT previous_login
+            FROM administrators
+            WHERE id = :admin_id
+        SQL;
+
+        $params = [':admin_id' => $admin_id];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
 
 
 }

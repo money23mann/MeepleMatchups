@@ -3,6 +3,29 @@
 require path_to('queries/DatabaseQueries.php');
 $queries = new DatabaseQueries();
 
+function get_previous_login(object $queries): ?string {
+
+    if(isset($_COOKIE['previous_login'])) {
+        return null;
+    }
+
+    setcookie('previous_login', 'seen', ['path' => '/']);
+
+    $admin_id = $_SESSION['authorized']['admin_id'];
+
+    $previous_login_utc = $queries->previous_login_for_administrator($admin_id);
+    $previous_login_utc = $previous_login_utc[0]['previous_login'] ?? null;
+
+    if($previous_login_utc === null) {
+        return 'No previous login record. This is your first login.';
+    }
+
+    $moment = new DateTime($previous_login_utc, new DateTimeZone('UTC'));
+    $moment->setTimezone(new DateTimeZone('America/Edmonton'));
+
+    return $moment->format('F j, Y, g:i A T');
+}
+
 function get_months(): array {
 
     $calgary = new DateTimeZone('America/Edmonton');
@@ -42,7 +65,7 @@ $last_month = $months['last_month'];
 
 $page_title = 'Dashboard: MeepleMatchups Admin Portal';
 
-$previous_login = 'September 20, 2026, 9:47PM MDT';
+$previous_login = get_previous_login($queries);
 
 $month_rows = $queries->plays_this_month_vs_last_month($this_month, $last_month);
 $plays_this_month = $month_rows[0]['this_month'];
@@ -64,8 +87,6 @@ $weekday_plays_rows = $queries->plays_by_weekday();
 
 $top_games_rows = $queries->top_games_this_month($this_month);
 
-$who = $_SESSION['authorized'];
-
 view('admin/dashboard', [
     'page_title' => $page_title,
     'stylesheet' => '/styles/admin.css',
@@ -76,7 +97,6 @@ view('admin/dashboard', [
     'avg_premium' => $avg_plays_per_premium_member,
     'days_of_week' => add_bar_percentages($weekday_plays_rows),
     'top_games' => add_bar_percentages($top_games_rows),
-    'who' => $who,
 ]);
 
 

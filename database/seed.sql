@@ -359,7 +359,7 @@ INSERT INTO venues (name, address, city, province, postal_code, latitude, longit
 -- $2y$15$qOq88Tf4pPj3HftHMJyHIe3E6f6vsBTyAbvI9lQRRL.x5fKHdwrB.
 
 INSERT INTO administrators (id, email, digest, current_login, previous_login) VALUES
-  (1, 'jpratt@mtroyal.ca', '$2y$15$qOq88Tf4pPj3HftHMJyHIe3E6f6vsBTyAbvI9lQRRL.x5fKHdwrB.', '2026-09-20 14:05:00', NULL);
+  (1, 'jpratt@mtroyal.ca', '$2y$15$qOq88Tf4pPj3HftHMJyHIe3E6f6vsBTyAbvI9lQRRL.x5fKHdwrB.', NULL, NULL);
 
 INSERT INTO members (id, first_name, last_name, email, cell_phone, plan, enrolled_on) VALUES
   (1, 'Oliver', 'Smith', 'oliver.smith@example.test', '403-555-0120', 'standard', '2025-01-01'),

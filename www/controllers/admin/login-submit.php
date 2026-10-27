@@ -16,6 +16,13 @@ if($administrator !== null && password_verify($password, $administrator['digest'
         'admin_email' => $administrator['email'],
     ];
 
+    $now_utc = gmdate('Y-m-d H:i:s');
+
+    $queries->record_login($administrator['id'], $now_utc);
+
+    $past = strtotime('-1 year');
+    setcookie('previous_login', '', ['expires' => $past, 'path' => '/']);
+
     redirect('/admin/dashboard');
 
 }
