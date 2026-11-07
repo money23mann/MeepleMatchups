@@ -81,8 +81,14 @@ CREATE TABLE members (
     last_name   TEXT NOT NULL,
     email       TEXT NOT NULL UNIQUE COLLATE NOCASE,
     cell_phone  TEXT UNIQUE,
-    plan        TEXT NOT NULL CHECK (plan IN ('standard', 'premium')),
-    enrolled_on TEXT NOT NULL
+    plan        TEXT NOT NULL 
+        CHECK (plan IN ('standard', 'premium')),
+    enrolled_on TEXT NOT NULL,
+    preferred_contact_method TEXT NOT NULL DEFAULT 'email' 
+        CHECK (
+            preferred_contact_method IN ('email', 'cell')
+            AND (preferred_contact_method = 'email' OR cell_phone IS NOT NULL)
+        )
 );
 
 CREATE TABLE plays (
@@ -103,4 +109,23 @@ CREATE TABLE featured_games (
     venue_id   INTEGER NOT NULL REFERENCES venues (id),
     game_id INTEGER NOT NULL REFERENCES games (id),
     PRIMARY KEY (venue_id, game_id)
+);
+
+CREATE TABLE wishlist_items (
+    member_id INTEGER NOT NULL REFERENCES members (id),
+    game_id   INTEGER NOT NULL REFERENCES games (id),
+    PRIMARY KEY (member_id, game_id)
+);
+
+CREATE TABLE preferred_venues (
+    member_id INTEGER NOT NULL REFERENCES members (id),
+    venue_id  INTEGER NOT NULL REFERENCES venues (id),
+    PRIMARY KEY (member_id, venue_id)
+);
+
+CREATE TABLE connections (
+    member_id           INTEGER NOT NULL REFERENCES members (id),
+    connected_member_id INTEGER NOT NULL REFERENCES members (id),
+    PRIMARY KEY (member_id, connected_member_id),
+    CHECK (member_id <> connected_member_id)
 );
