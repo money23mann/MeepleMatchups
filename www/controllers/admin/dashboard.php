@@ -5,11 +5,11 @@ $queries = new DatabaseQueries();
 
 function get_previous_login(object $queries): ?string {
 
-    if(isset($_COOKIE['previous_login'])) {
+    if(isset($_COOKIE['previous_login_shown'])) {
         return null;
     }
 
-    setcookie('previous_login', 'seen', ['path' => '/']);
+    setcookie('previous_login_shown', 'seen', ['path' => '/']);
 
     $admin_id = $_SESSION['authorized']['admin_id'];
 

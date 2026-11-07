@@ -21,7 +21,7 @@ if($administrator !== null && password_verify($password, $administrator['digest'
     $queries->record_login($administrator['id'], $now_utc);
 
     $past = strtotime('-1 year');
-    setcookie('previous_login', '', ['expires' => $past, 'path' => '/']);
+    setcookie('previous_login_shown', '', ['expires' => $past, 'path' => '/']);
 
     redirect('/admin/dashboard');
 
