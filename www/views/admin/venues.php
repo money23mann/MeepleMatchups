@@ -44,7 +44,7 @@
 
         <?php if(isset($selected_venue_id)): ?>
 
-            <h2>Featured games at "<?= e($selected_venue_name) ?>"</h2>
+            <h2>Featured Games at "<?= e($selected_venue_name) ?>"</h2>
 
             <?php if (!empty($flash_message)): ?>
                 <p><?= e($flash_message) ?></p>
