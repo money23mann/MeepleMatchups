@@ -5,18 +5,6 @@ $queries = new DatabaseQueries();
 
 $page_title = 'Venue Listings: MeepleMatchups Admin Portal';
 
-// How it should look:
-// (From when I hardcoded in week 2)
-//$venues_by_province = [
-//     ['province' => 'Alberta', 
-//      'venues' => [
-//         ['id' => 1, 'name' => 'Board and Brew Cafe'],
-//         ['id' => 2, 'name' => 'Calgary Public Library - Signal Hill'],
-//         ['id' => 3, 'name' => 'The Rolling Die'],
-//     ]],
-//     ...
-// ];
-
 $venues_rows = $queries->venues_by_province();
 $venues_grouped_by_province = [];
 $current_province = null;

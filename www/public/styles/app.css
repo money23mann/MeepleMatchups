@@ -1,4 +1,8 @@
 
+:root {
+    --ink: color: #1c2321;;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -6,7 +10,7 @@
 body {
   margin: 0;
   background: #f4f6f5;
-  color: #1c2321;
+  color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   line-height: 1.5;
 }

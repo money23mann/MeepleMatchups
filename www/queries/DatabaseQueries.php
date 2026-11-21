@@ -301,5 +301,105 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
 
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+
+    public function member_by_email(string $member_email) {
+
+        $sql = <<<SQL
+            SELECT id
+            FROM members
+            WHERE LOWER(email) = LOWER(:member_email)
+        SQL;
+
+        $params = [':member_email' => $member_email];
+
+        return $this->db_helper->run($sql, $params)->fetch(); // one row or false
+    }
+
+    public function member_by_cell(string $member_cell) {
+
+        $sql = <<<SQL
+            SELECT id
+            FROM members
+            WHERE cell_phone = :member_cell
+        SQL;
+
+        $params = [':member_cell' => $member_cell];
+
+        return $this->db_helper->run($sql, $params)->fetch(); // one row or false
+    }
+
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+
+    public function member_by_id($member_id) {
+
+        $sql = <<<SQL
+            SELECT first_name || ' ' || last_name AS "name", email, cell_phone AS "cell", plan
+            FROM members
+            WHERE id = :member_id
+        SQL;
+
+        $params = [':member_id' => $member_id];
+
+        return $this->db_helper->run($sql, $params)->fetch(); // one row or false
+    }
+
+    public function preferred_venues_for_member_by_id($member_id) {
+
+        $sql = <<<SQL
+            SELECT v.id, v.name
+            FROM preferred_venues pv
+            INNER JOIN venues v ON v.id = pv.venue_id
+            WHERE pv.member_id = :member_id
+            ORDER BY v.name
+        SQL;
+
+        $params = [':member_id' => $member_id];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
+
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+
+    public function wishlist_games_for_member($member_id) {
+
+        $sql = <<<SQL
+            SELECT g.id, g.title, g.play_time_minutes, g.min_players, g.max_players
+            FROM wishlist_items wi
+            INNER JOIN games g ON g.id = wi.game_id
+            WHERE wi.member_id = :member_id
+            ORDER BY g.title
+        SQL;
+
+        $params = [':member_id' => $member_id];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
+
+    public function wishlist_featured_venues_for_member($member_id) {
+
+        $sql = <<<SQL
+            SELECT wi.game_id, v.id AS "venue_id", v.name AS "venue_name"
+            FROM wishlist_items wi
+            INNER JOIN featured_games fg ON fg.game_id = wi.game_id
+            INNER JOIN preferred_venues pv ON pv.venue_id = fg.venue_id
+            AND pv.member_id = wi.member_id
+            INNER JOIN venues v ON v.id = fg.venue_id
+            WHERE wi.member_id = :member_id
+            ORDER BY v.name
+        SQL;
+
+        $params = [':member_id' => $member_id];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
+
+
 
 }
