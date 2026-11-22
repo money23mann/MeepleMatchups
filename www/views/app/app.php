@@ -21,9 +21,7 @@
 <body>
     <main>
 
-        <!------------------------->
         <!-- Login -->
-        <!------------------------->
         <section id="login-view" class="card login-card">
             <h1>MeepleMatchups</h1>
 
@@ -60,9 +58,7 @@
             </form>
         </section>
 
-        <!------------------------->
         <!-- Dashboard -->
-        <!------------------------->
         <section id="dashboard-view" hidden>
 
             <header class="topbar">
@@ -113,9 +109,7 @@
 
         </section>
 
-        <!------------------------->
         <!-- Find a player -->
-        <!------------------------->
         <section id="find-view" hidden>
             <button type="button" id="back-button" class="button-secondary back-button">⮜ Back to Dashboard</button>
 
@@ -130,9 +124,7 @@
 
     </main>
 
-    <!---------------------------->
     <!-- Wishlist card template -->
-    <!---------------------------->
     <template id="game-template">
         <li class="game-card">
             <h3 class="game-name"></h3>

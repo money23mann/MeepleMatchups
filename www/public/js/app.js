@@ -12,23 +12,187 @@ const loginValue = document.querySelector("#login-value");
 const loginError = document.querySelector("#login-error");
 const logInRadioButtons = document.querySelectorAll(".choice input");
 
+const memberName = document.querySelector("#member-name");
+const memberPlan = document.querySelector("#member-plan");
+const memberEmail = document.querySelector("#member-email");
+const memberCell = document.querySelector("#member-cell");
+const memberVenuesList = document.querySelector("#member-venues");
+
+const wishlistList = document.querySelector("#wishlist");
+const wishlistEmpty = document.querySelector("#wishlist-empty");
+
+const gameTemplate = document.querySelector("#game-template");
+
 let currentView = "login"; //either "login", "dashboard", or "find"
 let currentMemberId = null;
 let member = null;
+let wishlist = null;
 
 const views = [loginView, dashboardView, findView];
+
 function render() {
     for(const view of views) {
         view.hidden = true;
     }
     const selectedView = document.querySelector(`#${currentView}-view`);
     selectedView.hidden = false;
+
+    renderMember();
+    renderWishlist();
 }
 
-function view(viewName) {
+function showView(viewName) {
     currentView = viewName;
     render();
 }
+
+
+// Dashboard: hitting the APIs to get data
+
+function fetchMember() {
+    fetch(`/api/member?id=${currentMemberId}`)
+        .then((response) => {
+            return response.json();
+        })
+        .then((data) => {
+            if (data.error !== undefined) {
+                console.log(`Member error: ${data.error}`);
+                return;
+            }
+            member = data;
+            render();
+        })
+        .catch((error) => {
+            console.log(`Error: ${error}`);
+        });
+}
+
+async function fetchWishlist() {
+    try {
+        const response = await fetch(`/api/wishlist?id=${currentMemberId}`);
+
+        if(!response.ok) {
+            console.log("Request for wishlist failed.");
+            return;
+        }
+
+        const data = await response.json();
+        wishlist = data;
+        render();
+
+    } catch(error) {
+        console.log(`Error: ${error}`);
+    }
+}
+
+
+// Dashboard: using data from member and wishlist APIs to render dashboard
+
+function renderMember() {
+
+    if (member === null) {
+        memberName.textContent = "";
+        memberEmail.textContent = "";
+        memberCell.textContent = "";
+        memberPlan.textContent = "";
+        memberPlan.classList.remove("badge-premium");
+        memberVenuesList.replaceChildren();
+        return;
+    }
+
+    memberName.textContent = member.name;
+    memberEmail.textContent = member.email;
+
+    if (member.cell === null) {
+        memberCell.textContent = "Not provided";
+    } else {
+        memberCell.textContent = member.cell;
+    }
+
+    if (member.plan === "premium") {
+        memberPlan.textContent = "Premium";
+        memberPlan.classList.add("badge-premium");
+    } else {
+        memberPlan.textContent = "Standard";
+        memberPlan.classList.remove("badge-premium");
+    }
+
+    memberVenuesList.replaceChildren();
+
+    if (member.preferred_venues.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "No preferred venues";
+        memberVenuesList.append(li);
+
+    } else {
+        for (const venue of member.preferred_venues) {
+            const li = document.createElement("li");
+            li.textContent = venue.name;
+            memberVenuesList.append(li);
+        }
+    }
+
+}
+
+
+function renderWishlist() {
+
+    wishlistList.replaceChildren();
+
+    if (wishlist === null) {
+        wishlistEmpty.hidden = true;
+        return;
+    }
+
+    if(wishlist.length !== 0) {
+        wishlistEmpty.hidden = true;
+    } else {
+        wishlistEmpty.hidden = false;
+    }
+
+    for (const game of wishlist) {
+        const fragment = gameTemplate.content.cloneNode(true);
+        const li = fragment.querySelector("li");
+
+        li.querySelector(".game-name").textContent = game.title;
+        li.querySelector(".game-time").textContent = `${game.play_time_minutes} min`;
+
+        if (game.min_players === game.max_players) {
+            li.querySelector(".game-players").textContent = `${game.min_players} players`;
+        } else {
+            li.querySelector(".game-players").textContent = `${game.min_players}-${game.max_players} players`;
+        }
+
+        const venuesLine = li.querySelector(".game-venues");
+        
+        if (game.venues.length === 0) {
+            venuesLine.textContent = "Not featured at any of your preferred venues";
+            venuesLine.classList.add("not-featured");
+        } else {
+            let text = "";
+
+            for (const venue of game.venues) {
+                
+                if(text.trim().length === 0) {
+                    text = text + venue.name;
+                } else {
+                    text = text + ", " + venue.name;
+                }
+
+            }
+            venuesLine.textContent = `Featured at: ${text}`;
+        }
+
+        for (const button of li.querySelectorAll("button")) {
+            button.dataset.gameId = game.id;
+        }
+
+        wishlistList.append(li);
+    }
+}
+
+
+// Log In
 
 function updateLoginLabel() {
     const picked = document.querySelector('input[name="method"]:checked');
@@ -59,7 +223,6 @@ for(const button of logInRadioButtons) {
     });
 }
 
-// Using async/wait
 async function logIn(value) {
 
     const picked = document.querySelector('input[name="method"]:checked');
@@ -93,8 +256,9 @@ async function logIn(value) {
 
         currentMemberId = data.id;
         loginValue.value = "";
-        view("dashboard");
-        console.log(`Logged in: ${currentMemberId}`);
+        showView("dashboard");
+        fetchMember();
+        fetchWishlist();
         
     } catch(error){
         showLoginError("Something went wrong. Please try again.")
@@ -112,14 +276,15 @@ loginForm.addEventListener("submit", (event) => {
 logoutButton.addEventListener("click", () => {
     currentMemberId = null;
     member = null;
+    wishlist = null;
     loginForm.reset();
     updateLoginLabel();
     clearLoginError();
-    view("login");
+    showView("login");
 });
 
 backButton.addEventListener("click", () => {
-    view("dashboard");
+    showView("dashboard");
 });
 
 render();
