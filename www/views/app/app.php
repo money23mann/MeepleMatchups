@@ -1,0 +1,154 @@
+
+<?php
+/**
+ * @var string $page_title
+ * @var string $stylesheet
+ * @var string $module_script
+ */
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<?php 
+    view('partials/document-head', [
+        'page_title' => $page_title,
+        'stylesheet' => $stylesheet,
+        'module_script' => $module_script,
+    ]); 
+?>
+
+<body>
+    <main>
+
+        <!------------------------->
+        <!-- Login -->
+        <!------------------------->
+        <section id="login-view" class="card login-card">
+            <h1>MeepleMatchups</h1>
+
+            <form id="login-form">
+
+                <fieldset>
+                    <legend>Log in with</legend>
+
+                    <div class="choice-row">
+
+                        <div class="choice">
+                            <input type="radio" id="method-email" name="method" value="email" checked>
+                            <label for="method-email">Email</label>
+                        </div>
+
+                        <div class="choice">
+                            <input type="radio" id="method-cell" name="method" value="cell">
+                            <label for="method-cell">Cell Number</label>
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <div class="field">
+                    <label for="login-value" id="login-label">Email</label>
+                    <input type="text" id="login-value" name="login_value">
+                </div>
+
+                <p id="login-error" class="error" role="alert" hidden></p>
+
+                <button type="submit" class="button-primary button-block">Log in</button>
+
+            </form>
+        </section>
+
+        <!------------------------->
+        <!-- Dashboard -->
+        <!------------------------->
+        <section id="dashboard-view" hidden>
+
+            <header class="topbar">
+                <h1>MeepleMatchups</h1>
+                <button type="button" id="logout-button" class="button-secondary">Log out</button>
+            </header>
+
+            <article class="card">
+
+                <div class="profile-head">
+                    <h2 id="member-name"></h2>
+                    <span id="member-plan" class="badge"></span>
+                </div>
+
+                <dl class="details">
+                    <dt>Email</dt>
+                    <dd id="member-email"></dd>
+
+                    <dt>Cell</dt>
+                    <dd id="member-cell"></dd>
+
+                    <dt>Venues</dt>
+                    <dd>
+                        <ul id="member-venues" class="venue-list"></ul>
+                    </dd>
+                </dl>
+
+            </article>
+
+            <section>
+
+                <div class="section-head">
+                    <h2>My wishlist</h2>
+                    <button type="button" id="log-play-button" class="button-primary">Log a Play</button>
+                </div>
+
+                <div class="add-game">
+                    <label for="game-search">Add a game</label>
+                    <input type="search" id="game-search" name="game_search" autocomplete="off" placeholder="Type at least 3 letters">
+                    <ul id="suggestions" class="suggestions" hidden></ul>
+                </div>
+
+                <p id="wishlist-empty" class="notice" hidden>Your wishlist is empty.</p>
+
+                <ul id="wishlist" class="game-list"></ul>
+
+            </section>
+
+        </section>
+
+        <!------------------------->
+        <!-- Find a player -->
+        <!------------------------->
+        <section id="find-view" hidden>
+            <button type="button" id="back-button" class="button-secondary back-button">⮜ Back to Dashboard</button>
+
+            <h1 class="eyebrow">Find a Player</h1>
+            <h2 id="find-game-title" class="game-title"></h2>
+
+            <p id="no-connections-notice" class="notice" hidden>You don't have any connections yet.</p>
+            <p id="no-wanters-notice" class="notice" hidden></p>
+
+            <ul id="player-list" class="player-list"></ul>
+        </section>
+
+    </main>
+
+    <!---------------------------->
+    <!-- Wishlist card template -->
+    <!---------------------------->
+    <template id="game-template">
+        <li class="game-card">
+            <h3 class="game-name"></h3>
+
+            <p class="game-meta">
+                <span><span aria-hidden="true">⏱:</span> <span class="game-time"></span></span>
+                <span><span aria-hidden="true">👥:</span> <span class="game-players"></span></span>
+            </p>
+
+            <p class="game-venues"></p>
+
+            <div class="card-actions">
+                <button type="button" class="button-secondary" data-action="find">Find a Player</button>
+                <button type="button" class="button-danger" data-action="remove">Remove</button>
+            </div>
+        </li>
+    </template>
+</body>
+</html>

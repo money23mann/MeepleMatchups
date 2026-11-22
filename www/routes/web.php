@@ -16,8 +16,5 @@ $router->add('POST','/admin/venues/add','admin/venues-add.php')->restrict('/admi
 // For removing featured games from venue using hyperlink (url)
 $router->add('GET','/admin/venues/remove','admin/venues-remove.php')->restrict('/admin');
 
-
-$router->add('GET', '/public/login', 'app/login.php');
-$router->add('GET', '/public/dashboard', 'app/dashboard.php');
-$router->add('GET', '/public/find-a-player', 'app/find-a-player.php');
+$router->add('GET', '/app', 'app/app.php');
 
