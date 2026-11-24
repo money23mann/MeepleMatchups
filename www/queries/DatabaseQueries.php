@@ -400,6 +400,24 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
 
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+
+    public function ten_games_by_title($search) {
+
+        $sql = <<<SQL
+            SELECT id, title
+            FROM games
+            WHERE LOWER(title) LIKE LOWER(:search)
+            ORDER BY title
+            LIMIT 10;
+        SQL;
+
+        $params = [':search' => "{$search}%"];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
 
 
 }
