@@ -1,5 +1,7 @@
 <?php
 
+// POST /api/login
+
 require path_to('queries/DatabaseQueries.php');
 
 header('Content-Type: application/json');

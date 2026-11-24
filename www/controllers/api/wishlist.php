@@ -1,5 +1,7 @@
 <?php
 
+// GET /api/wishlist
+
 require path_to('queries/DatabaseQueries.php');
 
 header('Content-Type: application/json');

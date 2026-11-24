@@ -419,5 +419,18 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
 
+    public function remove_from_wishlist($game_id, $member_id) {
+
+        $sql = <<<SQL
+            DELETE FROM wishlist_items
+            WHERE member_id = :member_id
+            AND game_id = :game_id
+        SQL;
+
+        $params = [':member_id' => $member_id, ':game_id' => $game_id];
+
+        return $this->db_helper->run($sql, $params)->rowCount();
+    }
+
 
 }
