@@ -1,6 +1,7 @@
 <?php
 
 // DELETE /api/wishlist/:game_id
+// Purpose: delete game from wishlist
 
 require path_to('queries/DatabaseQueries.php');
 

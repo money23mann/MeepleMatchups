@@ -1,25 +1,22 @@
 <?php
 
+// Query method template:
+/*
+    public function query_method_name(...) {
+
+        $sql = <<<SQL
+            ...
+        SQL;
+
+        $params = [...];
+
+        return $this->db_helper->run($sql, $params)->...
+    
+    }
+*/
+
 require path_to('core/DatabaseHelper.php');
 
-// Where your database queries live. Add a method per question you want to
-// ask the database, and call it from a controller:
-//
-//     public function all_albums()
-//     {
-//         return $this->db_helper
-//             ->run("SELECT * FROM albums ORDER BY released")
-//             ->fetchAll();
-//     }
-//
-// Values always go in as parameters, never glued into the SQL string:
-//
-//     public function albums_by_artist($artist_id)
-//     {
-//         return $this->db_helper
-//             ->run("SELECT * FROM albums WHERE artist_id = ?", [$artist_id])
-//             ->fetchAll();
-//     }
 class DatabaseQueries
 {
     private $db_helper;
@@ -432,5 +429,66 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->rowCount();
     }
 
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+
+    public function game_information_by_id($game_id) {
+
+        $sql = <<<SQL
+            SELECT id, title, play_time_minutes, min_players, max_players
+            FROM games
+            WHERE id = :game_id
+        SQL;
+
+        $params = [':game_id' => $game_id];
+
+        return $this->db_helper->run($sql, $params)->fetch();
+    }
+
+    public function is_game_already_on_wishlist($game_id, $member_id) {
+
+        $sql = <<<SQL
+            SELECT member_id, game_id
+            FROM wishlist_items
+            WHERE member_id = :member_id
+            AND game_id = :game_id
+        SQL;
+
+        $params = [':game_id' => $game_id, ':member_id' => $member_id];
+
+        return $this->db_helper->run($sql, $params)->fetch();
+    }
+
+    public function add_to_wishlist($game_id, $member_id) {
+
+        $sql = <<<SQL
+            INSERT INTO wishlist_items (member_id, game_id)
+            VALUES (:member_id, :game_id)
+        SQL;
+
+        $params = [':game_id' => $game_id, ':member_id' => $member_id];
+
+        $this->db_helper->run($sql, $params);
+    }
+
+    public function featured_preferred_venues_for_game($game_id, $member_id) {
+
+        $sql = <<<SQL
+            SELECT v.id, v.name
+            FROM featured_games fg
+            INNER JOIN preferred_venues pv ON pv.venue_id = fg.venue_id
+            AND pv.member_id = :member_id
+            INNER JOIN venues v ON v.id = fg.venue_id
+            WHERE fg.game_id = :game_id
+            ORDER BY v.name
+        SQL;
+
+        $params = [':game_id' => $game_id, ':member_id' => $member_id];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
+
+    
 
 }

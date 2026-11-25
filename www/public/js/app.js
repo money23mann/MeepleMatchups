@@ -69,7 +69,7 @@ function fetchMember() {
 
 async function fetchWishlist() {
     try {
-        const response = await fetch(`/api/wishlist?id=${currentMemberId}`);
+        const response = await fetch(`/api/wishlist?member_id=${currentMemberId}`);
 
         if(!response.ok) {
             console.log("Request for wishlist failed.");

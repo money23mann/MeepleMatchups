@@ -1,6 +1,7 @@
 <?php
 
 // POST /api/login
+// Purpose: initiate login
 
 require path_to('queries/DatabaseQueries.php');
 

@@ -1,14 +1,15 @@
 <?php
 
 // GET /api/wishlist
+// Purpose: get wishlist for logged-in member
 
 require path_to('queries/DatabaseQueries.php');
 
 header('Content-Type: application/json');
 
-$id = $_GET['id'] ?? '';
+$member_id = $_GET['member_id'] ?? '';
 
-if($id === '') {
+if($member_id === '') {
     http_response_code(400);
     echo json_encode(['error' => 'Member id is required']);
     return;
@@ -16,7 +17,7 @@ if($id === '') {
 
 $queries = new DatabaseQueries();
 
-$member = $queries->member_by_id($id);
+$member = $queries->member_by_id($member_id);
 
 if($member === false) {
     http_response_code(404);
@@ -24,8 +25,8 @@ if($member === false) {
     return;
 }
 
-$wishlist_games = $queries->wishlist_games_for_member($id);
-$featured = $queries->wishlist_featured_venues_for_member($id);
+$wishlist_games = $queries->wishlist_games_for_member($member_id);
+$featured = $queries->wishlist_featured_venues_for_member($member_id);
 
 $venues_by_game = [];
 foreach($featured as $row) {

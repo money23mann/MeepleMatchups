@@ -1,6 +1,7 @@
 <?php
 
 // GET /api/member
+// Purpose: get data for logged-in member
 
 require path_to('queries/DatabaseQueries.php');
 

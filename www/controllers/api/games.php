@@ -1,6 +1,7 @@
 <?php
 
 // GET /api/games
+// Purpose: search games by title
 
 require path_to('queries/DatabaseQueries.php');
 
