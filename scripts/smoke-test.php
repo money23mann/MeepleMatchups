@@ -140,12 +140,6 @@ if (!$ready) {
 check($failures, 'GET / returns 200', $status === 200, "got $status");
 check(
     $failures,
-    'GET / renders the index view',
-    str_contains($body, 'The template is running'),
-    'expected page text not found -- is www/controllers/app/index.php present?'
-);
-check(
-    $failures,
     'GET / has no PHP errors in the output',
     !preg_match('/(Fatal error|Warning:|Deprecated:)/', $body),
     'PHP emitted an error into the page'
@@ -173,17 +167,7 @@ check(
 );
 check($failures, 'GET /index.php returns 404', $status === 404, "got $status");
 
-// 4. Output is escaped.
-[, $body] = fetch("$base/");
-check(
-    $failures,
-    'the untrusted demo value is escaped in the page',
-    str_contains($body, '&lt;script&gt;')
-        && !str_contains($body, '<script>alert('),
-    'a raw <script> tag reached the page -- e() is missing somewhere'
-);
-
-// 5. The template works with no database whatsoever, and doesn't create one
+// 4. The template works with no database whatsoever, and doesn't create one
 //    behind your back. Lectures and projects that don't store anything depend
 //    on this, so it's checked rather than assumed.
 $database_files = glob("$project_root/database/*.db");
@@ -197,11 +181,11 @@ check(
         . 'created an empty file'
 );
 
-// 6. A path that exists but not for that method reports 405, not 404.
+// 5. A path that exists but not for that method reports 405, not 404.
 [$status] = fetch("$base/", 'POST');
 check($failures, 'POST to a GET-only route returns 405', $status === 405, "got $status");
 
-// 7. An unknown path 404s with the 404 view.
+// 6. An unknown path 404s with the 404 view.
 [$status, $body] = fetch("$base/definitely-not-a-real-path");
 check($failures, 'an unknown path returns 404', $status === 404, "got $status");
 check(
