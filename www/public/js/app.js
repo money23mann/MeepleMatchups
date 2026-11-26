@@ -3,26 +3,6 @@ const loginView = document.querySelector("#login-view");
 const dashboardView = document.querySelector("#dashboard-view");
 const findView = document.querySelector("#find-view");
 
-const logoutButton = document.querySelector("#logout-button");
-const backButton = document.querySelector("#back-button");
-
-const loginForm = document.querySelector("#login-form");
-const loginLabel = document.querySelector("#login-label");
-const loginValue = document.querySelector("#login-value");
-const loginError = document.querySelector("#login-error");
-const logInRadioButtons = document.querySelectorAll(".choice input");
-
-const memberName = document.querySelector("#member-name");
-const memberPlan = document.querySelector("#member-plan");
-const memberEmail = document.querySelector("#member-email");
-const memberCell = document.querySelector("#member-cell");
-const memberVenuesList = document.querySelector("#member-venues");
-
-const wishlistList = document.querySelector("#wishlist");
-const wishlistEmpty = document.querySelector("#wishlist-empty");
-
-const gameTemplate = document.querySelector("#game-template");
-
 let currentView = "login"; //either "login", "dashboard", or "find"
 let currentMemberId = null;
 let member = null;
@@ -88,6 +68,12 @@ async function fetchWishlist() {
 
 // Dashboard: using data from member and wishlist APIs to render dashboard
 
+const memberName = document.querySelector("#member-name");
+const memberPlan = document.querySelector("#member-plan");
+const memberEmail = document.querySelector("#member-email");
+const memberCell = document.querySelector("#member-cell");
+const memberVenuesList = document.querySelector("#member-venues");
+
 function renderMember() {
 
     if (member === null) {
@@ -135,19 +121,22 @@ function renderMember() {
 }
 
 
+const wishlistList = document.querySelector("#wishlist");
+const wishlistEmptyMessage = document.querySelector("#wishlist-empty");
+
 function renderWishlist() {
 
     wishlistList.replaceChildren();
 
     if (wishlist === null) {
-        wishlistEmpty.hidden = true;
+        wishlistEmptyMessage.hidden = true;
         return;
     }
 
     if(wishlist.length !== 0) {
-        wishlistEmpty.hidden = true;
+        wishlistEmptyMessage.hidden = true;
     } else {
-        wishlistEmpty.hidden = false;
+        wishlistEmptyMessage.hidden = false;
     }
 
     for (const game of wishlist) {
@@ -192,7 +181,140 @@ function renderWishlist() {
 }
 
 
+// Dashboard: "add a game" functionality with game search box
+
+const gameTemplate = document.querySelector("#game-template");
+const gameSearch = document.querySelector("#game-search");
+const suggestionList = document.querySelector("#suggestions");
+const searchResultMessage = document.querySelector("#add-message");
+const suggestionTemplate = document.querySelector("#suggestion-template");
+
+function renderSuggestions(games, query) {
+    suggestionList.replaceChildren();
+
+    if(games.length === 0) {
+        suggestionList.hidden = true;
+        showSearchResultMessage(`No games start with "${query}".`, "none");
+        return;
+    }
+
+    clearSearchResultMessage();
+    suggestionList.hidden = false;
+
+    for(const game of games) {
+        const fragment = suggestionTemplate.content.cloneNode(true);
+        const button = fragment.querySelector("button");
+        button.textContent = game.title;
+        button.dataset.gameId = game.id;
+        suggestionList.append(fragment);
+    }
+}
+
+async function searchForGame(query) {
+    try {
+        const response = await fetch(`/api/games?search=${query}`);
+        if(!response.ok) {
+            return;
+        }
+        
+        const games = await response.json();
+        if(query !== gameSearch.value.trim()) {
+            return;
+        }
+        renderSuggestions(games, query);
+    } catch(error) {
+        console.log(`Error: ${error}`);
+    }
+}
+
+function removeSuggestions() {
+    suggestionList.replaceChildren();
+    suggestionList.hidden = true;
+
+    clearSearchResultMessage();
+}
+
+gameSearch.addEventListener("input", () => {
+    const query = gameSearch.value.trim();
+    if(query.length < 3) {
+        removeSuggestions();
+        return;
+    }
+    searchForGame(query);
+});
+
+
+suggestionList.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if(button === null) {
+        return;
+    }
+    addGame(Number(button.dataset.gameId));
+});
+
+async function addGame(gameId) {
+    
+    if(wishlist === null) {
+        return;
+    }
+
+    clearSearchResultMessage();
+
+    try{
+        const response = await fetch("/api/wishlist", {
+            method: "POST",
+            headers: { "Content-Type":"application/json" },
+            body: JSON.stringify( {member_id: currentMemberId, game_id: gameId} ),
+        });
+
+        const data = await response.json();
+
+        if(!response.ok) {
+            showSearchResultMessage(data.error, "error");
+            return;
+        }
+
+        wishlist.push(data);
+        gameSearch.value = "";
+        removeSuggestions();
+        showSearchResultMessage(`Added ${data.title}.`, "success");
+        render();
+
+    } catch(error) {
+        console.log(`Error: ${error}`);
+        showSearchResultMessage("Something went wrong. Failed to addd game.", "error");
+    }
+}
+
+function showSearchResultMessage(message, typeOfMessage) {
+    // typeOfMessage will either be "success", "error", or "none"
+    searchResultMessage.textContent = message;
+    searchResultMessage.classList.remove("success");
+    searchResultMessage.classList.remove("error");
+    if(typeOfMessage !== "none") {
+        searchResultMessage.classList.add(typeOfMessage);
+    }
+    searchResultMessage.hidden = false;
+}
+
+function clearSearchResultMessage() {
+    searchResultMessage.textContent = "";
+    searchResultMessage.classList.remove("success");
+    searchResultMessage.classList.remove("error");
+    searchResultMessage.hidden = true;
+}
+
+
 // Log In
+
+const logoutButton = document.querySelector("#logout-button");
+const backButton = document.querySelector("#back-button");
+
+const loginForm = document.querySelector("#login-form");
+const loginLabel = document.querySelector("#login-label");
+const loginValue = document.querySelector("#login-value");
+const loginError = document.querySelector("#login-error");
+const logInRadioButtons = document.querySelectorAll(".choice input");
 
 function updateLoginLabel() {
     const picked = document.querySelector('input[name="method"]:checked');
@@ -280,6 +402,8 @@ logoutButton.addEventListener("click", () => {
     loginForm.reset();
     updateLoginLabel();
     clearLoginError();
+    gameSearch.value = "";
+    removeSuggestions();
     showView("login");
 });
 

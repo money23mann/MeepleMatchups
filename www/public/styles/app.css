@@ -194,6 +194,15 @@ legend {
   margin-bottom: 1rem;
 }
 
+.success {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  color: #1f4f42;
+  background: #e3f4ea;
+  border: 1px solid #2f6f5e;
+  border-radius: 6px;
+}
+
 .error {
   margin: 0 0 1rem;
   padding: 0.75rem;

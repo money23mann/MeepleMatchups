@@ -7,7 +7,7 @@ require path_to('queries/DatabaseQueries.php');
 
 header('Content-Type: application/json');
 
-$search = $_GET['search'] ?? '';
+$search = trim($_GET['search'] ?? '');
 
 if($search === '') {
     http_response_code(400);

@@ -97,6 +97,7 @@
                     <label for="game-search">Add a game</label>
                     <input type="search" id="game-search" name="game_search" autocomplete="off" placeholder="Type at least 3 letters">
                     <ul id="suggestions" class="suggestions" hidden></ul>
+                    <p id="add-message" class="notice" role="status" hidden></p>
                 </div>
 
                 <p id="wishlist-empty" class="notice" hidden>Your wishlist is empty.</p>
@@ -138,5 +139,10 @@
             </div>
         </li>
     </template>
+
+    <template id="suggestion-template">
+        <li><button type="button"></button></li>
+    </template>
+
 </body>
 </html>
