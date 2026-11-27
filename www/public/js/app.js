@@ -186,7 +186,7 @@ function renderWishlist() {
 const gameTemplate = document.querySelector("#game-template");
 const gameSearch = document.querySelector("#game-search");
 const suggestionList = document.querySelector("#suggestions");
-const searchResultMessage = document.querySelector("#add-message");
+const addMessage = document.querySelector("#add-message");
 const suggestionTemplate = document.querySelector("#suggestion-template");
 
 function renderSuggestions(games, query) {
@@ -194,11 +194,11 @@ function renderSuggestions(games, query) {
 
     if(games.length === 0) {
         suggestionList.hidden = true;
-        showSearchResultMessage(`No games start with "${query}".`, "none");
+        showAddMessage(`No games start with "${query}".`, "none");
         return;
     }
 
-    clearSearchResultMessage();
+    clearAddMessage();
     suggestionList.hidden = false;
 
     for(const game of games) {
@@ -231,7 +231,7 @@ function removeSuggestions() {
     suggestionList.replaceChildren();
     suggestionList.hidden = true;
 
-    clearSearchResultMessage();
+    clearAddMessage();
 }
 
 gameSearch.addEventListener("input", () => {
@@ -258,7 +258,7 @@ async function addGame(gameId) {
         return;
     }
 
-    clearSearchResultMessage();
+    clearAddMessage();
 
     try{
         const response = await fetch("/api/wishlist", {
@@ -270,39 +270,81 @@ async function addGame(gameId) {
         const data = await response.json();
 
         if(!response.ok) {
-            showSearchResultMessage(data.error, "error");
+            showAddMessage(data.error, "error");
             return;
         }
 
         wishlist.push(data);
         gameSearch.value = "";
         removeSuggestions();
-        showSearchResultMessage(`Added ${data.title}.`, "success");
+        showAddMessage(`Added ${data.title}.`, "success");
         render();
 
     } catch(error) {
         console.log(`Error: ${error}`);
-        showSearchResultMessage("Something went wrong. Failed to addd game.", "error");
+        showAddMessage("Something went wrong. Failed to addd game.", "error");
     }
 }
 
-function showSearchResultMessage(message, typeOfMessage) {
+function showAddMessage(message, typeOfMessage) {
     // typeOfMessage will either be "success", "error", or "none"
-    searchResultMessage.textContent = message;
-    searchResultMessage.classList.remove("success");
-    searchResultMessage.classList.remove("error");
+    addMessage.textContent = message;
+    addMessage.classList.remove("success");
+    addMessage.classList.remove("error");
     if(typeOfMessage !== "none") {
-        searchResultMessage.classList.add(typeOfMessage);
+        addMessage.classList.add(typeOfMessage);
     }
-    searchResultMessage.hidden = false;
+    addMessage.hidden = false;
 }
 
-function clearSearchResultMessage() {
-    searchResultMessage.textContent = "";
-    searchResultMessage.classList.remove("success");
-    searchResultMessage.classList.remove("error");
-    searchResultMessage.hidden = true;
+function clearAddMessage() {
+    addMessage.textContent = "";
+    addMessage.classList.remove("success");
+    addMessage.classList.remove("error");
+    addMessage.hidden = true;
 }
+
+
+// Dashboard: "remove a game" functionality
+
+wishlistList.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if(button === null) {
+        return;
+    }
+    const gameId = Number(button.dataset.gameId);
+    const typeOfAction = button.dataset.action;
+    if(typeOfAction === "remove") {
+        dropGame(gameId);
+    }
+});
+
+async function dropGame(gameId) {
+    try {
+        const url = `/api/wishlist/${gameId}?member_id=${currentMemberId}`;
+        const response = await fetch(url, {
+            method: "DELETE"
+        });
+        
+        if(!response.ok) {
+            showAddMessage("Failed to remove game.", "error");
+            return;
+        }
+        
+        const gameBeingRemoved = wishlist.find((game) => game.id === gameId);
+        wishlist = wishlist.filter((game) => game.id !== gameId);
+        showAddMessage(`${gameBeingRemoved.title} was removed.`, "success");
+        render();
+
+    } catch(error) {
+        console.log(`Error: ${error}`);
+        showAddMessage("Something went wrong. Failed to remove game.", "error");
+    }
+}
+
+
+
+
 
 
 // Log In
