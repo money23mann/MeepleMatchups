@@ -112,7 +112,7 @@
             <button type="button" id="back-button" class="button-secondary back-button">⮜ Back to Dashboard</button>
 
             <h1 class="eyebrow">Find a Player</h1>
-            <h2 id="find-game-title" class="game-title"></h2>
+            <h2 id="find-game-title" class="game-title">Game</h2>
 
             <p id="no-connections-notice" class="notice" hidden>You don't have any connections yet.</p>
             <p id="no-wanters-notice" class="notice" hidden></p>

@@ -26,8 +26,16 @@ function showView(viewName) {
     render();
 }
 
+function cacheKey() {
+    return `wishlist:${currentMemberId}`;
+}
 
-// Dashboard: hitting the APIs to get data
+
+
+
+/* ==========================================================================
+   DASHBOARD: Hitting the APIs to fetch the data needed to render dashboard
+   ========================================================================== */
 
 function fetchMember() {
     fetch(`/api/member?id=${currentMemberId}`)
@@ -49,6 +57,16 @@ function fetchMember() {
 
 async function fetchWishlist() {
     try {
+        const saved = localStorage.getItem(cacheKey());
+
+        // Cache hit
+        if(saved !== null) {
+            wishlist = JSON.parse(saved);
+            render();
+            return;
+        }
+
+        // If cache miss, hit the API
         const response = await fetch(`/api/wishlist?member_id=${currentMemberId}`);
 
         if(!response.ok) {
@@ -58,6 +76,7 @@ async function fetchWishlist() {
 
         const data = await response.json();
         wishlist = data;
+        localStorage.setItem(cacheKey(), JSON.stringify(wishlist));
         render();
 
     } catch(error) {
@@ -66,7 +85,13 @@ async function fetchWishlist() {
 }
 
 
-// Dashboard: using data from member and wishlist APIs to render dashboard
+
+
+
+
+/* ================================================================================
+   DASHBOARD: Using data received from member and wishlist APIs to render dashboard
+   ================================================================================ */
 
 const memberName = document.querySelector("#member-name");
 const memberPlan = document.querySelector("#member-plan");
@@ -181,7 +206,14 @@ function renderWishlist() {
 }
 
 
-// Dashboard: "add a game" functionality with game search box
+
+
+
+
+
+/* ==========================================================================
+   DASHBOARD: "Add a game" functionality with game search box
+   ========================================================================== */
 
 const gameTemplate = document.querySelector("#game-template");
 const gameSearch = document.querySelector("#game-search");
@@ -275,6 +307,7 @@ async function addGame(gameId) {
         }
 
         wishlist.push(data);
+        localStorage.setItem(cacheKey(), JSON.stringify(wishlist));
         gameSearch.value = "";
         removeSuggestions();
         showAddMessage(`Added ${data.title}.`, "success");
@@ -305,7 +338,18 @@ function clearAddMessage() {
 }
 
 
-// Dashboard: "remove a game" functionality
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   DASHBOARD: "Remove a game" functionality
+   ========================================================================== */
 
 wishlistList.addEventListener("click", (event) => {
     const button = event.target.closest("button");
@@ -333,6 +377,7 @@ async function dropGame(gameId) {
         
         const gameBeingRemoved = wishlist.find((game) => game.id === gameId);
         wishlist = wishlist.filter((game) => game.id !== gameId);
+        localStorage.setItem(cacheKey(), JSON.stringify(wishlist));
         showAddMessage(`${gameBeingRemoved.title} was removed.`, "success");
         render();
 
@@ -347,8 +392,14 @@ async function dropGame(gameId) {
 
 
 
-// Log In
 
+
+
+
+/* ==========================================================================
+   LOG-IN
+   ========================================================================== */
+   
 const logoutButton = document.querySelector("#logout-button");
 const backButton = document.querySelector("#back-button");
 
@@ -438,6 +489,7 @@ loginForm.addEventListener("submit", (event) => {
 });
 
 logoutButton.addEventListener("click", () => {
+    localStorage.removeItem(cacheKey());
     currentMemberId = null;
     member = null;
     wishlist = null;
