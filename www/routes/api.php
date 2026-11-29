@@ -4,6 +4,7 @@
 $router->add('GET', '/api/member', 'api/member.php');
 $router->add('GET', '/api/wishlist', 'api/wishlist.php');
 $router->add('GET', '/api/games', 'api/games.php');
+$router->add('GET', '/api/players/:game_id', 'api/players.php');
 
 // POST APIs
 $router->add('POST', '/api/login', 'api/login.php');

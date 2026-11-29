@@ -489,6 +489,42 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
 
-    
+
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+
+    public function connection_count_for_member($member_id) {
+
+        $sql = <<<SQL
+            SELECT COUNT(*) AS "total"
+            FROM connections
+            WHERE member_id = :member_id
+        SQL;
+
+        $params = [':member_id' => $member_id];
+
+        return $this->db_helper->run($sql, $params)->fetch()['total'];
+
+    }
+
+    public function connections_wanting_game($game_id, $member_id) {
+
+        $sql = <<<SQL
+            SELECT m.id, m.first_name || ' ' || m.last_name AS "name", m.email,
+                m.cell_phone AS "cell", m.preferred_contact_method
+            FROM connections c
+            INNER JOIN members m ON m.id = c.connected_member_id
+            INNER JOIN wishlist_items wi ON wi.member_id = m.id
+            WHERE c.member_id = :member_id
+            AND wi.game_id = :game_id
+            ORDER BY m.first_name, m.last_name
+        SQL;
+
+        $params = [':game_id' => $game_id, ':member_id' => $member_id];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
+
 
 }
