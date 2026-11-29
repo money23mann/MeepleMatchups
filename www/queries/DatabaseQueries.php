@@ -526,5 +526,68 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->fetchAll();
     }
 
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+
+    public function add_play($game_id, $venue_id, $played_on, $players) {
+
+        $this->db_helper->run('BEGIN');
+
+        try {
+
+            $sql = <<<SQL
+                INSERT INTO plays (game_id, venue_id, played_on)
+                VALUES (:game_id, :venue_id, :played_on)
+            SQL;
+
+            $this->db_helper->run($sql, [
+                ':game_id' => $game_id,
+                ':venue_id' => $venue_id,
+                ':played_on' => $played_on,
+            ]);
+
+            $id = $this->db_helper
+                ->run('SELECT last_insert_rowId() AS id')
+                ->fetch()['id'];
+
+            $sql = <<<SQL
+                INSERT INTO play_players (play_id, member_id, score)
+                VALUES (:play_id, :member_id, :score)
+            SQL;
+
+            foreach($players as $player) {
+                $this->db_helper->run($sql, [
+                    ':play_id' => $id,
+                    ':member_id' => $player['member_id'],
+                    ':score' => $player['score'],
+                ]);
+            }
+                
+            $this->db_helper->run('COMMIT');
+
+        } catch(Exception $e) {
+            $this->db_helper->run('ROLLBACK');
+            throw $e;
+        }
+
+        return $id;
+    }
+
+    public function members_are_connected($member_id, $other_member_id) {
+
+        $sql = <<<SQL
+            SELECT member_id
+            FROM connections
+            WHERE member_id = :member_id
+            AND connected_member_id = :other_member_id
+        SQL;
+
+        $params = [':member_id' => $member_id, ':other_member_id' => $other_member_id];
+
+        return $this->db_helper->run($sql, $params)->fetch();
+    }
+
+
 
 }

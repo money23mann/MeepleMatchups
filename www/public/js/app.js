@@ -631,8 +631,8 @@ logoutButton.addEventListener("click", () => {
     currentMemberId = null;
     member = null;
     wishlist = null;
-    findGame = null;
-    findResult = null;
+    targetGame = null;
+    matchedPlayers = null;
     loginForm.reset();
     updateLoginLabel();
     clearLoginError();
