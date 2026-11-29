@@ -3,10 +3,13 @@ const loginView = document.querySelector("#login-view");
 const dashboardView = document.querySelector("#dashboard-view");
 const findView = document.querySelector("#find-view");
 
+// State controlling variables
 let currentView = "login"; //either "login", "dashboard", or "find"
 let currentMemberId = null;
 let member = null;
 let wishlist = null;
+let targetGame = null;
+let matchedPlayers = null;
 
 const views = [loginView, dashboardView, findView];
 
@@ -19,6 +22,7 @@ function render() {
 
     renderMember();
     renderWishlist();
+    renderFind();
 }
 
 function showView(viewName) {
@@ -148,6 +152,7 @@ function renderMember() {
 
 const wishlistList = document.querySelector("#wishlist");
 const wishlistEmptyMessage = document.querySelector("#wishlist-empty");
+const gameTemplate = document.querySelector("#game-template");
 
 function renderWishlist() {
 
@@ -215,7 +220,6 @@ function renderWishlist() {
    DASHBOARD: "Add a game" functionality with game search box
    ========================================================================== */
 
-const gameTemplate = document.querySelector("#game-template");
 const gameSearch = document.querySelector("#game-search");
 const suggestionList = document.querySelector("#suggestions");
 const addMessage = document.querySelector("#add-message");
@@ -351,18 +355,6 @@ function clearAddMessage() {
    DASHBOARD: "Remove a game" functionality
    ========================================================================== */
 
-wishlistList.addEventListener("click", (event) => {
-    const button = event.target.closest("button");
-    if(button === null) {
-        return;
-    }
-    const gameId = Number(button.dataset.gameId);
-    const typeOfAction = button.dataset.action;
-    if(typeOfAction === "remove") {
-        dropGame(gameId);
-    }
-});
-
 async function dropGame(gameId) {
     try {
         const url = `/api/wishlist/${gameId}?member_id=${currentMemberId}`;
@@ -386,6 +378,152 @@ async function dropGame(gameId) {
         showAddMessage("Something went wrong. Failed to remove game.", "error");
     }
 }
+
+
+wishlistList.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+
+    if(button === null) {
+        return;
+    }
+
+    const gameId = Number(button.dataset.gameId);
+    const typeOfAction = button.dataset.action;
+
+    if(typeOfAction === "remove") {
+        dropGame(gameId);
+    } else if(typeOfAction === "find") {
+        fetchPlayersForTargetGame(gameId);
+    }
+});
+
+
+
+
+
+
+
+
+/* ==============================================================================
+   FIND A PLAYER: Hitting API to fetch data needed to render "find a plauer" page
+   ============================================================================== */
+
+const gameTitle = document.querySelector("#find-game-title");
+const noConnectionsMessage = document.querySelector("#no-connections");
+const noWantersMessage = document.querySelector("#no-wanters");
+const playerList = document.querySelector("#player-list");
+const findErrorMessage = document.querySelector("#find-error");
+const playerTemplate = document.querySelector("#player-template");
+
+
+
+async function fetchPlayersForTargetGame(gameId) {
+    targetGame = wishlist.find((game) => game.id === gameId);
+    matchedPlayers = null;
+    findErrorMessage.hidden = true;
+    showView("find");
+
+    try {
+
+        const response = await fetch(`/api/players/${gameId}?member_id=${currentMemberId}`);
+
+        if(!response.ok) {
+            findErrorMessage.textContent = `Unable to find players for ${targetGame.title}. Please try again.`;
+            findErrorMessage.hidden = false;
+            return;
+        }
+
+        matchedPlayers = await response.json();
+        render();
+
+    } catch(error) {
+        console.log(`Error: ${error}`);
+        findErrorMessage.textContent = "Something went wrong. Please try again.";
+        findErrorMessage.hidden = false;
+    }
+}
+
+
+
+
+/* ==================================================================================
+   FIND A PLAYER: Using data received from players API to render "find a player" page
+   ================================================================================== */
+
+function renderFind() {
+
+    if(targetGame === null) {
+        return;
+    }
+
+    gameTitle.textContent = targetGame.title;
+    noConnectionsMessage.hidden = true;
+    noWantersMessage.hidden = true;
+    playerList.replaceChildren();
+
+    if(matchedPlayers === null) {
+        return;
+    }
+
+    if(matchedPlayers.connection_count === 0) {
+        noConnectionsMessage.hidden = false;
+        return;
+    }
+
+    if(matchedPlayers.players.length === 0) {
+        noWantersMessage.textContent = `None of your connections have ${targetGame.title} on their wishlist.`;
+        noWantersMessage.hidden = false;
+        return;
+    }
+
+    for(const player of matchedPlayers.players) {
+        const fragment = playerTemplate.content.cloneNode(true);
+        const li = fragment.querySelector("li");
+
+        const playerName = li.querySelector(".player-name");
+        const playerEmail = li.querySelector(".player-email");
+        const playerCell = li.querySelector(".player-cell");
+        const playerContactMethod = li.querySelector(".player-contact");
+        const playerPreferredVenues = li.querySelector(".player-venues");
+
+        playerName.textContent = player.name;
+        playerEmail.textContent = `Email: ${player.email}`;
+
+        if(player.cell === null) {
+            playerCell.textContent = "Cell: Not provided";
+        } else {
+            playerCell.textContent = `Cell: ${player.cell}`;
+        }
+
+        playerContactMethod.textContent = `Prefers: ${player.preferred_contact_method}`;
+        
+        if(player.preferred_venues.length === 0) {
+            playerPreferredVenues.textContent = "No preferred venues";
+        } else {
+            let text = "";
+
+            for(const venue of player.preferred_venues) {
+                
+                if(text.trim().length === 0) {
+                    text = text + venue.name;
+                } else {
+                    text = text + ", " + venue.name;
+                }
+
+            }
+
+            playerPreferredVenues.textContent = `Preferred Venues: ${text}`;
+        }
+        
+        playerList.append(li);
+
+    }
+
+}
+
+
+
+
 
 
 
@@ -493,6 +631,8 @@ logoutButton.addEventListener("click", () => {
     currentMemberId = null;
     member = null;
     wishlist = null;
+    findGame = null;
+    findResult = null;
     loginForm.reset();
     updateLoginLabel();
     clearLoginError();

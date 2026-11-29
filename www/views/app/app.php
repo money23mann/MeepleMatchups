@@ -114,8 +114,9 @@
             <h1 class="eyebrow">Find a Player</h1>
             <h2 id="find-game-title" class="game-title">Game</h2>
 
-            <p id="no-connections-notice" class="notice" hidden>You don't have any connections yet.</p>
-            <p id="no-wanters-notice" class="notice" hidden></p>
+            <p id="no-connections" class="notice" hidden>You don't have any connections yet.</p>
+            <p id="no-wanters" class="notice" hidden></p>
+            <p id="find-error" class="error" hidden></p>
 
             <ul id="player-list" class="player-list"></ul>
         </section>
@@ -142,6 +143,16 @@
 
     <template id="suggestion-template">
         <li><button type="button"></button></li>
+    </template>
+
+    <template id="player-template">
+        <li class="player-card">
+            <h3 class="player-name"></h3>
+            <p class="player-email"></p>
+            <p class="player-cell"></p>
+            <p class="player-contact"></p>
+            <p class="player-venues"></p>
+        </li>
     </template>
 
 </body>

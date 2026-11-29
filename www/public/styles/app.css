@@ -245,7 +245,7 @@ legend {
   border-bottom: 1px solid #d5ddd9;
 }
 
-.game-card {
+.game-card, .player-card {
   margin-bottom: 0.75rem;
   padding: 1rem;
   background: #ffffff;
