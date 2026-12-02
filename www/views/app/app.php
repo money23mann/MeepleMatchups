@@ -50,7 +50,7 @@
                     <input type="text" id="login-value" name="login_value">
                 </div>
 
-                <p id="login-error" class="error" role="alert" hidden></p>
+                <p id="login-error" class="error" hidden></p>
 
                 <button type="submit" class="button-primary button-block">Log in</button>
 
@@ -122,6 +122,58 @@
         </section>
 
     </main>
+
+    <dialog id="play-dialog">
+        <form id="play-form">
+            <h2>Log a Play</h2>
+
+            <p>
+                <label>Game
+                    <select id="play-game" required></select>
+                </label>
+            </p>
+            <p>
+                <label>Venue
+                    <select id="play-venue" required></select>
+                </label>
+            </p>
+            <p>
+                <label>Date
+                    <input type="date" id="play-date" autocomplete="off" required>
+                </label>
+            </p>
+
+            <fieldset>
+                <legend>Players</legend>
+
+                <ul id="play-rows"></ul>
+                <p><button type="button" id="add-player-button">Add Player</button></p>
+
+            </fieldset>
+
+            <p id="play-error" class="error" hidden></p>
+
+            <p>
+                <button type="submit">Save</button>
+                <button type="button" id="cancel">Cancel</button>
+            </p>
+
+        </form>
+    </dialog>
+
+    <template id="play-row-template">
+        <li class="play-row">
+            <label>Player
+                <select class="play-player" required></select>
+            </label>
+
+            <label>Score
+                <input type="number" class="play-score" min="0" step="1" required>
+            </label>
+
+            <button type="button" class="remove-player">Remove</button>
+        </li>
+    </template>
 
     <template id="game-template">
         <li class="game-card">

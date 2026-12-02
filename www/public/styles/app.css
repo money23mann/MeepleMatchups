@@ -306,3 +306,38 @@ legend {
 .player-card h3 {
   margin-bottom: 0.25rem;
 }
+
+dialog {
+    width: 90%;
+    max-width: 30rem;
+}
+
+#play-game, #play-venue, #play-date {
+    display: block;
+    width: 100%;
+}
+
+#play-rows {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.play-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.play-players {
+    display: block;
+    max-width: 100%;
+}
+
+.play-score {
+    display: block;
+    width: 5rem;
+}
+

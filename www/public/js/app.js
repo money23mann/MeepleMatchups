@@ -3,13 +3,8 @@ const loginView = document.querySelector("#login-view");
 const dashboardView = document.querySelector("#dashboard-view");
 const findView = document.querySelector("#find-view");
 
-// State controlling variables
 let currentView = "login"; //either "login", "dashboard", or "find"
 let currentMemberId = null;
-let member = null;
-let wishlist = null;
-let targetGame = null;
-let matchedPlayers = null;
 
 const views = [loginView, dashboardView, findView];
 
@@ -40,6 +35,9 @@ function cacheKey() {
 /* ==========================================================================
    DASHBOARD: Hitting the APIs to fetch the data needed to render dashboard
    ========================================================================== */
+
+let member = null;
+let wishlist = null;
 
 function fetchMember() {
     fetch(`/api/member?id=${currentMemberId}`)
@@ -415,7 +413,8 @@ const playerList = document.querySelector("#player-list");
 const findErrorMessage = document.querySelector("#find-error");
 const playerTemplate = document.querySelector("#player-template");
 
-
+let targetGame = null;
+let matchedPlayers = null;
 
 async function fetchPlayersForTargetGame(gameId) {
     targetGame = wishlist.find((game) => game.id === gameId);
@@ -525,6 +524,203 @@ function renderFind() {
 
 
 
+
+
+/* ==============================================================================
+   LOG A PLAY: 
+   ============================================================================== */
+
+const logPlayButton = document.querySelector("#log-play-button");
+const playDialog = document.querySelector("#play-dialog");
+const playForm = document.querySelector("#play-form");
+const playGame = document.querySelector("#play-game");
+const playVenue = document.querySelector("#play-venue");
+const playDate = document.querySelector("#play-date");
+const playRowsList = document.querySelector("#play-rows");
+const playRowTemplate = document.querySelector("#play-row-template")
+const playError = document.querySelector("#play-error");
+const addPlayerButton = document.querySelector("#add-player-button");
+const cancelButton = document.querySelector("#cancel");
+
+let playerChoices = [];
+
+function fillOptionsIntoSelect(select, items) {
+    select.replaceChildren();
+    for(const item of items) {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.name;
+        select.append(option);
+    }
+}
+
+function setPlayerChoices() {
+    playerChoices = [];
+
+    const otherPlayers = member.connections;
+
+    playerChoices.push({id: Number(currentMemberId), name: member.name});
+
+    for(const player of otherPlayers) {
+        playerChoices.push({
+            id: Number(player.id),
+            name: player.name,
+        });
+    }
+}
+
+logPlayButton.addEventListener("click", () => {
+
+    if(member === null || wishlist === null) {
+        return;
+    }
+    
+    if(wishlist.length === 0) {
+        showAddMessage("You need a game in your wishlist to log a play.", "error");
+        return;
+    }
+
+    if(member.preferred_venues.length === 0) {
+        showAddMessage("You need at least one preferred venue to log a play.", "error");
+        return;
+    }
+
+    const games = [];
+    for(const game of wishlist) {
+        games.push({
+            id: game.id,
+            name: game.title,
+        });
+    }
+
+    fillOptionsIntoSelect(playGame, games); 
+    
+    const allVenues = member.preferred_venues
+    fillOptionsIntoSelect(playVenue, allVenues);
+
+    setPlayerChoices();
+
+    // Start off with at least two players...
+    // From there the user can add more player rows if they want
+    addPlayerRow();
+    addPlayerRow();
+
+    playDialog.showModal();
+});
+
+function addPlayerRow() {
+    const fragment = playRowTemplate.content.cloneNode(true);
+    const li = fragment.querySelector("li");
+    const playPlayer = li.querySelector(".play-player");
+
+    fillOptionsIntoSelect(playPlayer, playerChoices);
+
+    playRowsList.append(li);
+}
+
+addPlayerButton.addEventListener("click", () => {
+    addPlayerRow();
+});
+
+playRowsList.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if(button === null) {
+        return;
+    }
+    const li = event.target.closest("li");
+    li.remove();
+});
+
+cancelButton.addEventListener("click", () => {
+    playDialog.close();
+});
+
+playDialog.addEventListener("close", () => {
+    playForm.reset();
+    playRowsList.replaceChildren();
+    playError.textContent = "";
+    playError.hidden = true;
+});
+
+function showPlayError(message) {
+    playError.textContent = message;
+    playError.hidden = false;
+}
+
+playForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    savePlay();
+});
+
+async function savePlay() {
+    playError.textContent = "";
+    playError.hidden = true;
+
+    try {
+        const players = [];
+        const numOfPlayerRows = playRowsList.querySelectorAll(".play-row");
+        for(const row of numOfPlayerRows) {
+            players.push({
+                member_id: Number(row.querySelector(".play-player").value),
+                score: Number(row.querySelector(".play-score").value),
+            });
+        }
+
+        const play = {
+            member_id: Number(currentMemberId),
+            game_id: Number(playGame.value),
+            venue_id: Number(playVenue.value),
+            played_on: playDate.value,
+            players: players,
+        };
+
+        const response = await fetch("/api/plays", {
+            method: "POST",
+            header: { "Content-Type": "application/json" },
+            body: JSON.stringify(play),
+        })
+
+        const data = await response.json();
+
+        if(!response.ok) {
+            showPlayError(data.error);
+            return;
+        }
+
+        const scores = [];
+        for(const player of players) {
+            scores.push(player.score);
+        }
+
+        let highestScore = 0;
+        for(const score of scores) {
+            if(score >= highestScore) {
+                highestScore = score;
+            }
+        }
+
+        const playersWithHighestScore = players.filter((player) => player.score === highestScore);
+
+        playDialog.close();
+
+        let winnerText = "";
+        for(const player of playersWithHighestScore) {
+            const winner = playerChoices.find((person) => person.id === player.member_id);
+
+            if(winnerText === "") {
+                winnerText = winner.name;
+            } else {
+                winnerText = winnerText + " and " + winner.name;
+            }
+        }
+
+        showAddMessage(`Play saved. Winner: ${winnerText}.`, "success");
+
+    } catch(error) {
+        console.log(`Error: ${error}`);
+        showPlayError("Something went wrong. Please try again.");
+    }
+}
 
 
 

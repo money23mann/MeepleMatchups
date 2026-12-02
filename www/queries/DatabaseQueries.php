@@ -588,6 +588,20 @@ class DatabaseQueries
         return $this->db_helper->run($sql, $params)->fetch();
     }
 
+    public function member_connections($member_id) {
+
+        $sql = <<<SQL
+            SELECT m.id, m.first_name || ' ' || m.last_name AS "name"
+            FROM connections c
+            INNER JOIN members m ON m.id = c.connected_member_id
+            WHERE c.member_id = :member_id
+            ORDER BY name
+        SQL;
+
+        $params = [':member_id' => $member_id];
+
+        return $this->db_helper->run($sql, $params)->fetchAll();
+    }
 
 
 }
