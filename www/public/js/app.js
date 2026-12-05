@@ -676,7 +676,7 @@ async function savePlay() {
 
         const response = await fetch("/api/plays", {
             method: "POST",
-            header: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(play),
         })
 

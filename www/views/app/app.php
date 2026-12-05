@@ -129,12 +129,12 @@
 
             <p>
                 <label>Game
-                    <select id="play-game" required></select>
+                    <select id="play-game"></select>
                 </label>
             </p>
             <p>
                 <label>Venue
-                    <select id="play-venue" required></select>
+                    <select id="play-venue"></select>
                 </label>
             </p>
             <p>
@@ -164,7 +164,7 @@
     <template id="play-row-template">
         <li class="play-row">
             <label>Player
-                <select class="play-player" required></select>
+                <select class="play-player"></select>
             </label>
 
             <label>Score

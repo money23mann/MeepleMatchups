@@ -30,18 +30,6 @@
 
         <h1>Venue Listings</h1>
 
-        <?php foreach ($venues_by_province as $group): ?>
-
-            <h2><?= e($group['province']) ?></h2>
-
-            <ul>
-                <?php foreach ($group['venues'] as $venue): ?>
-                    <li><a href="/admin/venues?venue=<?= e($venue['id']) ?>"><?= e($venue['name']) ?></a></li>
-                <?php endforeach; ?>
-            </ul>
-
-        <?php endforeach; ?>
-
         <?php if(isset($selected_venue_id)): ?>
 
             <h2>Featured Games at "<?= e($selected_venue_name) ?>"</h2>
@@ -77,6 +65,18 @@
             </form>
 
         <?php endif; ?>
+
+        <?php foreach ($venues_by_province as $group): ?>
+
+            <h2><?= e($group['province']) ?></h2>
+
+            <ul>
+                <?php foreach ($group['venues'] as $venue): ?>
+                    <li><a href="/admin/venues?venue=<?= e($venue['id']) ?>"><?= e($venue['name']) ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+
+        <?php endforeach; ?>
 
     </main>
 
