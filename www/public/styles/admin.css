@@ -269,18 +269,174 @@ main.narrow button {
   width: 100%;
 }
 
-/* ---------- Dashboard bars (replaced in the next step) ---------- */
+/* ---------- Dashboard ---------- */
+
+.last-login {
+  margin: 0 0 1.5rem;
+  color: var(--ink-soft);
+}
+
+.stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.stat-card {
+  flex: 1 1 11rem;
+  padding: 1rem 1.1rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.stat-card-primary {
+  border-top-color: var(--blue);
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.trend {
+  display: inline-block;
+  margin: 0.25rem 0 0;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border-radius: 999px;
+}
+
+.trend-up {
+  color: var(--good);
+  background: var(--good-tint);
+}
+
+.trend-down {
+  color: var(--bad);
+  background: var(--bad-tint);
+}
+
+.trend-flat {
+  color: var(--ink-soft);
+  background: var(--line);
+}
+
+/* Horizontal bars: plan averages and top games */
+
+.bar-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.bar-label {
+  flex-shrink: 0;
+  width: 10rem;
+  padding-right: 0.75rem;
+  overflow-wrap: anywhere;
+}
 
 .bar-track {
   display: block;
+  flex: 1;
   background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
 }
 
 .bar-fill {
   display: block;
-  height: 1.25rem;
+  height: 1rem;
   width: calc(var(--pct) * 1%);
   background: var(--blue);
+  border-radius: 999px;
+}
+
+.bar-fill-premium {
+  background: var(--navy);
+}
+
+.bar-value {
+  width: 3rem;
+  text-align: right;
+  font-weight: bold;
+}
+
+/* Column chart: plays by day of week */
+
+.columns {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.column-count {
+  font-weight: bold;
+}
+
+.column-track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 9rem;
+  margin: 0.25rem 0;
+  background: var(--surface-alt);
+  border-radius: 6px 6px 0 0;
+}
+
+.column-fill {
+  display: block;
+  width: 100%;
+  height: calc(var(--pct) * 1%);
+  min-height: 2px;
+  background: var(--blue-tint);
+  border-top: 3px solid var(--blue);
+  border-radius: 6px 6px 0 0;
+}
+
+.column-peak .column-fill {
+  background: var(--blue);
+}
+
+.column-day {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.chart-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
 }
 
 @media (max-width: 40rem) {
@@ -294,6 +450,10 @@ main.narrow button {
 
   .admin-nav p {
     width: 100%;
+  }
+
+  .bar-label {
+    width: 6rem;
   }
 }
 

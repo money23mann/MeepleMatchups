@@ -2870,3 +2870,30 @@ INSERT INTO wishlist_items (member_id, game_id) VALUES
   (120, 194),
   (120, 23),
   (120, 19);
+
+
+
+-- Demo data tuning ------------------------------------------------------------
+
+-- Make the demo less lopsided: move the 12 earliest November plays into December
+-- so the dashboard shows a month-over-month change.
+UPDATE plays
+SET played_on = date(played_on, '+31 days')
+WHERE id IN (
+  SELECT id FROM plays
+  WHERE played_on BETWEEN '2026-11-01' AND '2026-11-30'
+  ORDER BY played_on
+  LIMIT 12
+);
+
+-- Keep the dashboard fresh: shift every play forward in whole weeks so the newest
+-- play lands within a week of the day the database is built. Without this, the
+-- "this month" numbers would be empty for anyone who builds the project after 2026.
+CREATE TEMP TABLE seed_shift AS
+SELECT MAX(0, CAST((julianday('now') - julianday(MAX(played_on))) / 7 AS INTEGER)) * 7 AS days
+FROM plays;
+
+UPDATE plays
+SET played_on = date(played_on, '+' || (SELECT days FROM seed_shift) || ' days');
+
+DROP TABLE seed_shift;
