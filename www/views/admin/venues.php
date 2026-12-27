@@ -35,18 +35,16 @@
             <h2>Featured Games at "<?= e($selected_venue_name) ?>"</h2>
 
             <?php if (!empty($flash_message)): ?>
-                <p><?= e($flash_message) ?></p>
+                <p class="flash"><?= e($flash_message) ?></p>
             <?php endif; ?>
 
             <?php if (isset($featured_games[0])): ?>
                 
-                <ul>
+                <ul class="featured-list">
                     <?php foreach ($featured_games as $game): ?>
                         <li>
                             <?= e($game['title']) ?>
-                            (
-                            <em><a href="/admin/venues/remove?venue=<?= e($selected_venue_id) ?>&amp;game=<?= e($game['id']) ?>">Remove</a></em>
-                            )
+                            <a class="remove-link" href="/admin/venues/remove?venue=<?= e($selected_venue_id) ?>&amp;game=<?= e($game['id']) ?>">Remove</a>
                         </li>
                     <?php endforeach; ?>
                 </ul>
@@ -70,7 +68,7 @@
 
             <h2><?= e($group['province']) ?></h2>
 
-            <ul>
+            <ul class="venue-links">
                 <?php foreach ($group['venues'] as $venue): ?>
                     <li><a href="/admin/venues?venue=<?= e($venue['id']) ?>"><?= e($venue['name']) ?></a></li>
                 <?php endforeach; ?>

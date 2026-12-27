@@ -19,11 +19,11 @@
 ?>
 
 <body>
-    <main>
+    <main class="narrow">
         <h1>MeepleMatchups Admin Portal</h1>
 
         <?php if(isset($error_message) && $error_message !== ''): ?>
-            <p><?= e($error_message) ?></p>
+            <p class="error"><?= e($error_message) ?></p>
         <?php endif; ?>
 
         <form method="post" action="/admin">
@@ -33,8 +33,7 @@
 
             <label for="password">Password</label>
             <input type="password" id="password" name="password">
-            <br>
-            <br>
+            
             <button type="submit">Log in</button>
         </form>
     </main>

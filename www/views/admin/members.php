@@ -30,7 +30,7 @@
     <main>
         <h1>Member Data</h1>
 
-        <form method="get" action="/admin/members">
+        <form method="get" action="/admin/members" class="filter-form">
 
             <label for="plan">Filter By Plan:</label>
 
@@ -46,48 +46,50 @@
 
         </form>
 
-        <h2><small><em><?= e($sort_indicator_header) ?></em></small></h2>
+        <p class="sort-note"><?= e($sort_indicator_header) ?></p>
 
-        <table>
+        <div class="table-wrap">
+            <table>
 
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th><a href="<?= e($url) ?>">Name <?= e($arrow) ?></a></th>
-                    <th>Email</th>
-                    <th>Cell</th>
-                    <th>Plan</th>
-                    <th>Enrolled</th>
-                    <th>Plays</th>
-                </tr>
-            </thead>
-            
-            <tbody>
-
-                <?php $entry_counter = 1; ?>
-                <?php foreach ($members as $member_row): ?>
-
+                <thead>
                     <tr>
-                        <td><?= e($entry_counter) ?></td>
-                        <td><?= e($member_row['name']) ?></td>
-                        <td><?= e($member_row['email']) ?></td>
-                        <td>
-                            <?php if(!isset($member_row['cell'])): ?>
-                                <?= e('Not Provided') ?>
-                            <?php else: ?>
-                                <?= e($member_row['cell']) ?>
-                            <?php endif; ?>
-                        </td>
-                        <td><?= e($member_row['plan']) ?></td>
-                        <td><?= e($member_row['enrolled_on']) ?></td>
-                        <td><?= e($member_row['total_plays']) ?></td>
+                        <th>#</th>
+                        <th><a href="<?= e($url) ?>">Name <?= e($arrow) ?></a></th>
+                        <th>Email</th>
+                        <th>Cell</th>
+                        <th>Plan</th>
+                        <th>Enrolled</th>
+                        <th>Plays</th>
                     </tr>
-                    <?php $entry_counter++; ?>
-                <?php endforeach; ?>
+                </thead>
+                
+                <tbody>
 
-            </tbody>
+                    <?php $entry_counter = 1; ?>
+                    <?php foreach ($members as $member_row): ?>
 
-        </table>
+                        <tr>
+                            <td><?= e($entry_counter) ?></td>
+                            <td><?= e($member_row['name']) ?></td>
+                            <td><?= e($member_row['email']) ?></td>
+                            <td>
+                                <?php if(!isset($member_row['cell'])): ?>
+                                    <?= e('Not Provided') ?>
+                                <?php else: ?>
+                                    <?= e($member_row['cell']) ?>
+                                <?php endif; ?>
+                            </td>
+                            <td><span class="badge badge-<?= e($member_row['plan']) ?>"><?= e($member_row['plan']) ?></span></td>
+                            <td><?= e($member_row['enrolled_on']) ?></td>
+                            <td><?= e($member_row['total_plays']) ?></td>
+                        </tr>
+                        <?php $entry_counter++; ?>
+                    <?php endforeach; ?>
+
+                </tbody>
+
+            </table>
+        </div>
         
     </main>
 </body>
