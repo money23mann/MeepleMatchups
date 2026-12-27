@@ -7,13 +7,6 @@
 -- ...which rebuilds the database file from scratch. Don't design your tables
 -- in a GUI and hope this file keeps up -- it won't, and the two will drift
 -- apart silently.
---
--- ---------------------------------------------------------------------------
--- GIVEN TABLES -- games and venues
---
--- These two are provided for you, along with their data in seed.sql. Leave
--- them as they are; your own tables go at the bottom of this file.
--- ---------------------------------------------------------------------------
 
 CREATE TABLE games (
     id                INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -41,31 +34,6 @@ CREATE TABLE venues (
 );
 
 CREATE INDEX idx_venues_province ON venues (province);
-
-
--- ===========================================================================
--- YOUR TABLES
--- ===========================================================================
---
--- Everything the requirement docs ask for that isn't games or venues goes
--- below, and you will be adding to it all term.
---
---   * Use "id INTEGER PRIMARY KEY AUTOINCREMENT", exactly as above. INTEGER
---     must be spelled out -- INT does not behave the same way in SQLite.
---
---   * Declare foreign keys with REFERENCES, as in the example that shipped
---     with this template. The framework turns foreign key enforcement on;
---     SQLite does not do so by default.
---
---   * SQLite has no date type. Store dates as TEXT in ISO-8601 format
---     ('2026-11-14'), which sorts correctly and works with SQLite's date
---     functions. Don't invent your own format.
---
---   * SQLite is loose about types -- a column declared INTEGER will accept
---     the text 'banana'. That is not permission to be sloppy. Declare what
---     you mean; I read this file in December to understand your design.
---
--- ===========================================================================
 
 CREATE TABLE administrators (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,

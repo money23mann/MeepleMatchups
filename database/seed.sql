@@ -1,22 +1,7 @@
--- Starting data for your database.
---
 -- Runs straight after schema.sql when you run:
 --
 --     php database/build.php
 --
--- Keeping your data here rather than typing it into a GUI means everyone
--- gets exactly the same rows, and you can get back to a known-good state
--- after you've wrecked something.
---
--- ---------------------------------------------------------------------------
--- GIVEN DATA -- games and venues
---
--- All venue data is fictitious. Names, addresses, postal codes and phone
--- numbers were generated; any resemblance to a real shop is coincidental.
--- Phone numbers use the 555-01xx range reserved for fictional use.
---
--- Leave this section alone. Your own INSERTs go at the bottom.
--- ---------------------------------------------------------------------------
 
 INSERT INTO games (title, year_published, min_players, max_players, play_time_minutes) VALUES
     ('Catan', 1995, 3, 4, 75),
@@ -342,24 +327,10 @@ INSERT INTO venues (name, address, city, province, postal_code, latitude, longit
     -- Nunavut
     ('Sylvia Grinnell Branch Library', '924 Mivvik St', 'Iqaluit', 'NU', 'X0A 0H0', 63.748011, -68.517044, '867-555-0116');
 
-
--- ===========================================================================
--- YOUR DATA
--- ===========================================================================
---
--- INSERT statements for the tables you added to schema.sql.
---
--- Each table the requirement docs describe needs 100 or more records. Play
--- data must be spread across this month and last month, or your admin
--- Dashboard analytics will have nothing to report.
---
--- ===========================================================================
-
--- Digest string for admin table from running: password_hash("comp3512",PASSWORD_BCRYPT,["cost"=>15]);
--- $2y$15$qOq88Tf4pPj3HftHMJyHIe3E6f6vsBTyAbvI9lQRRL.x5fKHdwrB.
-
+-- Digest string for admin table from running: password_hash("MeepleDemo!Admin",PASSWORD_BCRYPT,["cost"=>15]);
+-- $2y$15$vq8UjjLgRa6CyQZ1NoQt/uS4G.z.YzAdmBJ8fNzdhutyGzo9DA54m
 INSERT INTO administrators (id, email, digest, current_login, previous_login) VALUES
-  (1, 'jpratt@mtroyal.ca', '$2y$15$qOq88Tf4pPj3HftHMJyHIe3E6f6vsBTyAbvI9lQRRL.x5fKHdwrB.', NULL, NULL);
+  (1, 'admin@meeplematchups.example', '$2y$15$vq8UjjLgRa6CyQZ1NoQt/uS4G.z.YzAdmBJ8fNzdhutyGzo9DA54m', NULL, NULL);
 
 INSERT INTO members (id, first_name, last_name, email, cell_phone, plan, enrolled_on, preferred_contact_method) VALUES
   (1, 'Oliver', 'Smith', 'oliver.smith@example.test', '403-555-0120', 'standard', '2025-01-01', 'cell'),
