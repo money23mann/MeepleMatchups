@@ -1,0 +1,37 @@
+/*
+ * Shared design tokens for MeepleMatchups.
+ * Both the public app and the admin portal load this file first
+ * (in www/views/partials/document-head.php), so they share one palette.
+ */
+:root {
+  /* Brand */
+  --navy: #1f2a44;
+  --blue: #2b59c3;
+  --blue-dark: #1f4299;
+  --blue-tint: #e6edfb;
+
+  /* Surfaces and lines */
+  --page: #eef1f6;
+  --surface: #ffffff;
+  --surface-alt: #f4f6fa;
+  --line: #d5dae3;
+  --line-strong: #b8c0cf;
+
+  /* Text */
+  --ink: #1f2a44;
+  --ink-soft: #5b6578;
+  --on-dark: #ffffff;
+
+  /* Status */
+  --good: #1e7a46;
+  --good-tint: #e3f4ea;
+  --bad: #b3261e;
+  --bad-tint: #fdecea;
+
+  /* Shape and type */
+  --radius: 8px;
+  --shadow: 0 1px 3px rgb(31 42 68 / 12%);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+
