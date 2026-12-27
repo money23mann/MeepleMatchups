@@ -147,15 +147,15 @@
                 <legend>Players</legend>
 
                 <ul id="play-rows"></ul>
-                <p><button type="button" id="add-player-button">Add Player</button></p>
+                <p><button type="button" id="add-player-button" class="button-secondary">Add Player</button></p>
 
             </fieldset>
 
             <p id="play-error" class="error" hidden></p>
 
-            <p>
-                <button type="submit">Save</button>
-                <button type="button" id="cancel">Cancel</button>
+            <p class="dialog-actions">
+                <button type="button" id="cancel" class="button-secondary">Cancel</button>
+                <button type="submit" class="button-primary">Save</button>
             </p>
 
         </form>
@@ -171,7 +171,7 @@
                 <input type="number" class="play-score" min="0" step="1" required>
             </label>
 
-            <button type="button" class="remove-player">Remove</button>
+            <button type="button" class="remove-player button-danger">Remove</button>
         </li>
     </template>
 

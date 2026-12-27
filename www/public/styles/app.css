@@ -388,37 +388,97 @@ legend {
   margin: 0 0 0.25rem;
 }
 
+/* ---------- Log a Play dialog ---------- */
+
 dialog {
-    width: 90%;
-    max-width: 30rem;
+  width: 90%;
+  max-width: 30rem;
+  max-height: 90vh;
+  padding: 1.25rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 0;
+  border-top: 4px solid var(--blue);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgb(31 42 68 / 35%);
 }
 
-#play-game, #play-venue, #play-date {
-    display: block;
-    width: 100%;
+dialog::backdrop {
+  background: rgb(31 42 68 / 60%);
+}
+
+dialog h2 {
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--blue);
+}
+
+dialog select,
+dialog input[type="date"],
+dialog input[type="number"] {
+  box-sizing: border-box;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+}
+
+#play-game,
+#play-venue,
+#play-date {
+  display: block;
+  width: 100%;
 }
 
 #play-rows {
-    list-style: none;
-    margin: 0 0 1rem;
-    padding: 0;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
 }
 
 .play-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
-.play-players {
-    display: block;
-    max-width: 100%;
+.play-row label {
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.play-row label:first-child {
+  flex: 1 1 100%;
+}
+
+.play-player {
+  display: block;
+  width: 100%;
+  min-width: 8rem;
 }
 
 .play-score {
-    display: block;
-    width: 5rem;
+  display: block;
+  width: 5rem;
 }
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+}
+
+.dialog-actions button {
+  margin-left: 0.5rem;
+}
+
 
