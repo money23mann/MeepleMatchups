@@ -1,6 +1,6 @@
 
 :root {
-    --ink: color: #1c2321;;
+  --ink: #1f2a44;
 }
 
 [hidden] {
@@ -9,14 +9,14 @@
 
 body {
   margin: 0;
-  background: #f4f6f5;
+  background: var(--page);
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--font);
   line-height: 1.5;
 }
 
 main {
-  max-width: 26rem;
+  max-width: 28rem;
   margin: 0 auto;
   padding: 1rem;
 }
@@ -25,6 +25,7 @@ h1,
 h2,
 h3 {
   margin: 0;
+  color: var(--navy);
 }
 
 h1 {
@@ -49,6 +50,8 @@ ul {
   list-style: none;
 }
 
+/* ---------- Buttons ---------- */
+
 button {
   padding: 0.6rem 1rem;
   font-size: 1rem;
@@ -57,21 +60,42 @@ button {
   cursor: pointer;
 }
 
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--blue-tint);
+  outline-offset: 1px;
+  border-color: var(--blue);
+}
+
 .button-primary {
-  background: #2f6f5e;
-  color: #ffffff;
+  background: var(--blue);
+  color: var(--on-dark);
+  font-weight: bold;
+}
+
+.button-primary:hover {
+  background: var(--blue-dark);
 }
 
 .button-secondary {
-  background: #ffffff;
-  color: #1f4d41;
-  border-color: #2f6f5e;
+  background: var(--surface);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.button-secondary:hover {
+  background: var(--blue-tint);
 }
 
 .button-danger {
-  background: #ffffff;
-  color: #b3261e;
-  border-color: #b3261e;
+  background: var(--surface);
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.button-danger:hover {
+  background: var(--bad-tint);
 }
 
 .button-block {
@@ -79,13 +103,17 @@ button {
   box-sizing: border-box;
 }
 
+/* ---------- Form fields ---------- */
+
 input[type="text"],
 input[type="search"] {
   width: 100%;
   box-sizing: border-box;
   padding: 0.6rem 0.75rem;
   font-size: 1rem;
-  border: 1px solid #c3cdc8;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: 6px;
 }
 
@@ -95,74 +123,8 @@ label {
   font-weight: bold;
 }
 
-.card {
-  margin-bottom: 1rem;
-  padding: 1rem;
-  background: #ffffff;
-  border: 1px solid #d5ddd9;
-  border-radius: 10px;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.eyebrow {
-  margin: 0;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  color: #5d6b66;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.1rem 0.6rem;
-  font-size: 0.8rem;
-  font-weight: bold;
-  border-radius: 999px;
-  background: #e4f0ec;
-  color: #1f4d41;
-}
-
-.badge-premium {
-  background: #fff3cd;
-  color: #7a5a00;
-}
-
-.notice {
-  padding: 1rem;
-  text-align: center;
-  color: #5d6b66;
-  background: #ffffff;
-  border: 1px dashed #c3cdc8;
-  border-radius: 10px;
-}
-
-.details dt {
-  margin-top: 0.5rem;
-  font-size: 0.85rem;
-  color: #5d6b66;
-}
-
-.details dd {
-  margin: 0;
-  overflow-wrap: break-word;
-}
-
-.venue-list li {
-  margin-bottom: 0.25rem;
-}
-
-.login-card {
-  margin-top: 2rem;
-}
-
-.login-card h1 {
-  margin-bottom: 1.25rem;
-  color: #1f4d41;
+input[type="radio"] {
+  accent-color: var(--blue);
 }
 
 fieldset {
@@ -194,23 +156,54 @@ legend {
   margin-bottom: 1rem;
 }
 
-.success {
-  margin: 0 0 1rem;
-  padding: 0.75rem;
-  color: #1f4f42;
-  background: #e3f4ea;
-  border: 1px solid #2f6f5e;
-  border-radius: 6px;
+/* ---------- Cards ---------- */
+
+.card {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-.error {
-  margin: 0 0 1rem;
-  padding: 0.75rem;
-  color: #b3261e;
-  background: #fdecea;
-  border: 1px solid #b3261e;
-  border-radius: 6px;
+.login-card {
+  margin-top: 2rem;
+  border-top: 4px solid var(--blue);
 }
+
+.login-card h1 {
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Header bar ---------- */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--navy);
+  border-radius: var(--radius);
+}
+
+.topbar h1 {
+  color: var(--on-dark);
+  font-size: 1.2rem;
+}
+
+.topbar .button-secondary {
+  background: transparent;
+  color: var(--on-dark);
+  border-color: var(--on-dark);
+}
+
+.topbar .button-secondary:hover {
+  background: var(--blue);
+}
+
+/* ---------- Profile card ---------- */
 
 .profile-head {
   display: flex;
@@ -218,11 +211,48 @@ legend {
   align-items: center;
 }
 
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border-radius: 999px;
+  background: var(--blue-tint);
+  color: var(--blue-dark);
+}
+
+.badge-premium {
+  background: var(--navy);
+  color: var(--on-dark);
+}
+
+.details dt {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.details dd {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.venue-list li {
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- Wishlist ---------- */
+
 .section-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--blue);
 }
 
 .add-game {
@@ -231,32 +261,77 @@ legend {
 
 .suggestions {
   margin-top: 0.25rem;
-  background: #ffffff;
-  border: 1px solid #c3cdc8;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: 6px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
 .suggestions button {
   width: 100%;
   box-sizing: border-box;
   text-align: left;
-  background: #ffffff;
+  color: var(--ink);
+  background: var(--surface);
   border: 0;
-  border-bottom: 1px solid #d5ddd9;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
 }
 
-.game-card, .player-card {
+.suggestions button:hover {
+  background: var(--blue-tint);
+}
+
+.suggestions li:last-child button {
+  border-bottom: 0;
+}
+
+.notice {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.success {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  color: var(--good);
+  background: var(--good-tint);
+  border: 1px solid var(--good);
+  border-radius: 6px;
+}
+
+.error {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  color: var(--bad);
+  background: var(--bad-tint);
+  border: 1px solid var(--bad);
+  border-radius: 6px;
+}
+
+.game-card,
+.player-card {
   margin-bottom: 0.75rem;
   padding: 1rem;
-  background: #ffffff;
-  border: 1px solid #d5ddd9;
-  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .game-meta {
   margin: 0.25rem 0 0.5rem;
   font-size: 0.9rem;
-  color: #5d6b66;
+  color: var(--ink-soft);
 }
 
 .game-meta > span {
@@ -269,7 +344,8 @@ legend {
 }
 
 .not-featured {
-  color: #b3261e;
+  color: var(--ink-soft);
+  font-style: italic;
 }
 
 .card-actions {
@@ -285,26 +361,31 @@ legend {
   margin-right: 0;
 }
 
+/* ---------- Find a Player ---------- */
+
 .back-button {
   margin-bottom: 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
 .game-title {
   margin: 0.25rem 0 1rem;
   font-size: 1.6rem;
-  color: #1f4d41;
-}
-
-.player-card {
-  margin-bottom: 0.75rem;
-  padding: 1rem;
-  background: #ffffff;
-  border: 1px solid #d5ddd9;
-  border-radius: 10px;
 }
 
 .player-card h3 {
   margin-bottom: 0.25rem;
+}
+
+.player-card p {
+  margin: 0 0 0.25rem;
 }
 
 dialog {

@@ -317,7 +317,7 @@ async function addGame(gameId) {
 
     } catch(error) {
         console.log(`Error: ${error}`);
-        showAddMessage("Something went wrong. Failed to addd game.", "error");
+        showAddMessage("Something went wrong. Failed to add game.", "error");
     }
 }
 
