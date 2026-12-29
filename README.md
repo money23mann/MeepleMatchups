@@ -1,386 +1,276 @@
-# Project Template for COMP3512-001, Fall 2026
+# MeepleMatchups
 
-A deliberately small PHP framework, built for this course, inspired by the
-framework used in the PHP For Beginners course by Jeffrey Way of Laracasts.
+> A board-game community platform. Members keep wishlists, find people to play with and log plays; staff monitor activity from a server-rendered analytics portal.
 
-There is no Composer, no autoloader, and no Laravel or Symfony - everything
-here is something you can - and over time, should? - read top to bottom.
+[![CI](https://github.com/money23mann/MeepleMatchups/actions/workflows/ci.yml/badge.svg)](https://github.com/money23mann/MeepleMatchups/actions/workflows/ci.yml)
+![PHP](https://img.shields.io/badge/PHP-8.x-777bb4?logo=php&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-3-003b57?logo=sqlite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=black)
+![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)
 
-## System prerequisites
+MeepleMatchups was built as the capstone project for a third-year web development course. It has two halves that share one SQLite database:
 
-PHP installed locally, with the `pdo_sqlite` extension enabled. No Docker, no
-Apache, no XAMPP/MAMP, no database servers, since SQLite needs no server of its own.
+- **Public app:** a mobile-first single-page app in vanilla JavaScript, with no frameworks and no libraries.
+- **Admin portal:** a PHP site with session-based authentication and an analytics dashboard, with no client-side JavaScript.
 
-Check that you have what you need:
+## GIF Demos
 
+![Public app demo](docs/gifs/public-app-demo.gif)
+![Admin portal demo](docs/gifs/admin-portal-demo.gif)
+
+## Screenshots
+
+**Admin portal**
+
+![Admin dashboard](docs/screenshots/admin-dashboard.png)
+
+**Public app** (375px-wide phone layout)
+
+<p align="center">
+  <img src="docs/screenshots/public-dashboard.png" alt="Member dashboard with wishlist" width="260">
+  <img src="docs/screenshots/public-find-player.png" alt="Find a Player results" width="260">
+  <img src="docs/screenshots/public-log-play.png" alt="Log a Play dialog" width="260">
+</p>
+
+<details>
+<summary>All pages</summary>
+
+| Public app | Admin portal |
+| --- | --- |
+| ![Login](docs/screenshots/public-login.png) | ![Login](docs/screenshots/admin-login.png) |
+| ![Add a game](docs/screenshots/public-add-game.png) | ![Members](docs/screenshots/admin-members.png) |
+| | ![Venues](docs/screenshots/admin-venues.png) |
+| | ![Featured games](docs/screenshots/admin-venue-featured-games.png) |
+
+</details>
+
+## Table of contents
+
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Configuration](#configuration)
+- [Usage](#usage)
+- [API reference](#api-reference)
+- [Project structure](#project-structure)
+- [Testing and code quality](#testing-and-code-quality)
+- [Design decisions](#design-decisions)
+- [Known limitations and next steps](#known-limitations-and-next-steps)
+- [Troubleshooting](#troubleshooting)
+- [Acknowledgements](#acknowledgements)
+- [License](#license)
+- [Contact](#contact)
+
+## Features
+
+**Public app (members)**
+
+- Log in with an email address or a cell number. No password: members identify themselves, as the project brief specified.
+- Dashboard with profile, plan badge and preferred venues.
+- Wishlist with game search (suggestions start at three characters), add and remove, cached per member in `localStorage`.
+- **Find a Player:** see which of your connections also want a game, with their contact details, preferred contact method and venues.
+- **Log a Play:** choose a game, venue and date, add players with scores, and save. The winner (or a tie) is announced, and the play and its players are written in one database transaction.
+- Designed for a 375px-wide screen first.
+
+**Admin portal (staff)**
+
+- Secure login with bcrypt digests and session-based authorization on every admin route.
+- "Last login" notice, shown once after signing in.
+- **Dashboard:** plays this month vs. last month with percentage change, average plays per member by plan, plays by day of week, and the top games this month, all drawn with CSS only.
+- **Member data:** filter by plan and sort by name.
+- **Venue listings:** venues grouped by province, with featured games that can be added and removed.
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Backend | PHP 8 with a small micro-framework (router, PDO helper, view/partial system) |
+| Database | SQLite 3, built from `database/schema.sql` and `database/seed.sql` |
+| Frontend | Vanilla JavaScript (ES modules, `fetch`, `async`/`await`), HTML `<template>` and `<dialog>`, CSS custom properties |
+| Tooling | Node 20.19+ for ESLint, Prettier and the check scripts |
+| CI | GitHub Actions |
+
+No Composer, no frameworks, no CDN scripts, and no build step.
+
+## Getting started
+
+### Prerequisites
+
+- **PHP 8.x** with the `pdo_sqlite` extension (developed on PHP 8.5)
+- **Node 20.19 or newer**, only for linting and the test scripts; the app does not need it
+- Git
+
+No web server, Docker or database server is required.
+
+```bash
+php --version          # 8.x
+php -m | grep sqlite   # should list pdo_sqlite and sqlite3
+node --version         # v20.19 or newer (optional)
 ```
-php --version          # 8.5 - the latest supported version
-php -m | grep sqlite    # should list pdo_sqlite and sqlite3
-```
 
-On Windows PowerShell, the second command is:
+On Windows PowerShell, use `php -m | Select-String sqlite`. On macOS, `brew install php` includes `pdo_sqlite`.
 
-```
-php -m | Select-String sqlite
-```
+### Installation
 
-If `php` isn't found at all, PHP isn't on your PATH - that's a setup problem
-to fix before anything else here will work.
+```bash
+git clone https://github.com/money23mann/MeepleMatchups.git
+cd MeepleMatchups
 
-**On a Mac:** macOS stopped shipping PHP with the operating system in Monterey,
-so `php` almost certainly isn't there until you install it. With
-[Homebrew](https://brew.sh):
-
-```
-brew install php
-```
-
-That build includes `pdo_sqlite` already. If `php --version` still reports
-something ancient afterwards, an old copy earlier on your PATH is winning -
-check with `which -a php`.
-
-## Setup
-
-```
-git clone <your repository url>
-cd <your repository>
+# Optional: development tooling (linting, formatting, checks)
 npm install
-```
 
-`npm install` is only for the JavaScript linter and formatter - it needs
-**Node 20.19 or newer**. No part of the PHP side depends on it, so if you're
-only working on the backend you can skip it entirely.
+# Build the SQLite database from schema.sql and seed.sql
+php database/build.php
 
-## Running the server
-
-```
+# Start the development server
+npm run serve
+# or, without npm:
 php -S localhost:8000 -t www/public www/public/index.php
 ```
 
-Then visit `http://localhost:8000`. You should get a page confirming the
-template is running. If it's unstyled, something is wrong - see
-Troubleshooting.
+Then open:
 
-### What that command means
+- Public app: <http://localhost:8000/>
+- Admin portal: <http://localhost:8000/admin>
 
-`php -S localhost:8000` starts PHP's built-in web server, listening on port
-8000 on your machine. You can use different open ports if your 8000 port is
-being used for something else for some reason.
+The database file (`database/app.db`) is generated and git-ignored. Run `php database/build.php` again at any time to reset to the seed data; the previous file is kept as `app.db.bak`.
 
-`-t www/public` sets the **document root** to `www/public`. Only files under
-that directory can ever be sent to a browser, which is why the rest of the
-application lives outside it. Only reveal what you must!
+## Configuration
 
-`www/public/index.php` is the **router script**. The built-in server runs it
-for **every single request** - including requests for files that really
-exist, like your stylesheets and images. It is up to the script to decide
-what to do. Returning `false` from it says "never mind, you handle this
-one", which hands the request back to the server to serve the file directly.
+| Setting | How | Notes |
+| --- | --- | --- |
+| Port | `-S localhost:8001` in the server command | Use any free port. |
+| Database file | `COMP3512_DB` environment variable | A bare filename lives in `database/`; a full path is used as-is. See [`database/README.md`](database/README.md). |
+| Admin credentials | `administrators` row in `database/seed.sql` | Stored as a bcrypt digest, never as plain text. |
+| Seed data | `database/seed.sql` | Members, games, venues, wishlists, connections and 300 sample plays. |
+| Colours | `www/public/styles/theme.css` | One palette shared by both apps. |
 
-That is exactly what the first few lines of `www/public/index.php` do: if the
-request matches a real file under `www/public`, return `false`; otherwise,
-carry on and route it. Delete those lines and every stylesheet on your site
-returns a 404.
+`COMP3512_DB` keeps the name it had in the course starter; it is simply the "which database file" setting.
 
-## How a request travels
+### Seed dates stay current
 
-```
-browser
-   |
-   v
-www/public/index.php     is it a real file? -> yes, server sends it, done
-   |                                            (css, js, images, favicon)
-   | no
-   v
-www/routes/web.php       which controller handles this path?
-www/routes/api.php
-   |
-   v
-www/controllers/*.php    gather what the page needs
-   |
-   v
-www/views/**/*.php       write the markup
+The seed data ends in December 2026. So that the dashboard never looks empty, the end of `seed.sql` shifts every play forward in whole weeks each time the database is built, so the newest play always lands within a week of the build date. This changes only the `played_on` column.
+
+### Changing the admin password
+
+Generate a digest, paste it into the `administrators` row of `database/seed.sql`, then rebuild:
+
+```bash
+php scripts/hash-password.php 'your-new-password'
+php database/build.php
 ```
 
-## Where things live
+## Usage
 
-| Path                | What's in it                                                                                                                        |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `www/public/`       | The document root. **The only** directory a browser can reach: CSS, JS, images, and the front-door `index.php`.                     |
-| `www/routes/`       | Route tables. `web.php` for pages, `api.php` for JSON endpoints.                                                                    |
-| `www/controllers/`  | One file per route. Gathers data, then renders a view with `view()`.                                                                |
-| `www/views/`        | Markup. `app/` for pages, `admin/` for restricted pages, `partials/` for reused fragments.                                          |
-| `www/core/`         | The framework itself: `Router.php`, `DatabaseHelper.php`.                                                                           |
-| `www/queries/`      | Your database queries, one method per question you ask.                                                                             |
-| `www/config/`       | Configuration. Currently just where the database file is.                                                                           |
-| `www/coretools.php` | Global helper functions, loaded before anything else.                                                                               |
-| `database/`         | Your schema, seed data, and the script that builds the database from them. Outside `www/`, so the database can never be downloaded. |
-| `scripts/`          | Checks you can run yourself; also run by CI.                                                                                        |
+### Demo accounts (fictional, for the seed data only)
 
-## The framework
+| App | Login |
+| --- | --- |
+| Admin portal | `admin@meeplematchups.example` / `MeepleDemo!Admin` |
+| Public app | email `aidan.mckenzie@example.test` (no password) |
+| Public app | cell number `780-555-0106` (dashes required) |
 
-This is the whole API. If you find yourself wanting something that isn't
-here, that is worth a conversation before you build it - see The rules below.
+Change the admin password before exposing any instance to a network.
 
-### Helpers - `www/coretools.php`
+### Quick tour
 
-| Function                    | What it does                                                             |
-| --------------------------- | ------------------------------------------------------------------------ |
-| `e($value)`                 | Escapes a value for output. **Use on every value you echo into a view.** |
-| `path_to($resource)`        | Absolute path to a file under `www/`, from anywhere.                     |
-| `view($path, $data)`        | Renders a view from `www/views/`, handing it `$data`. See below.         |
-| `redirect($location)`       | Sends a redirect and stops.                                              |
-| `d($var, $title)`           | Dumps a value to the page.                                               |
-| `dd($var, $title)`          | Dumps a value and stops execution.                                       |
-| `url_path_matches($target)` | True if the current path equals `$target`. Handy for nav styling.        |
-| `nuke_session()`            | Clears the session and its cookie.                                       |
+1. In the public app, log in as the demo member, search for a game (try `Car`), and add it to the wishlist.
+2. Press **Find a Player** on a wishlist game to see which connections want it too.
+3. Press **Log a Play**, pick a game, venue and date, add players with scores, and save.
+4. In the admin portal, log in and watch the dashboard numbers change. Then try the member filter and the venue listings.
 
-### Routing - `www/core/Router.php`
+## API reference
 
-```php
-$router->add("GET", "/venues", "venues.php");
-$router->add("GET", "/venues/:venue_id", "venue.php");
-$router->add("POST", "/venues/:venue_id/featured", "featured_add.php")->restrict("/admin");
-```
+All endpoints return `application/json`.
 
-- `add($method, $path, $controller)` - registers a route. Returns the router,
-  so calls can be chained.
-- `restrict($redirect_to)` - the route just added requires
-  `$_SESSION['authorized']`. An unauthorized visitor is redirected to
-  `$redirect_to` (for the admin portal, the `/admin` login page); the argument
-  is required. Returns the router.
-- A segment beginning with `:` is a path parameter. `/venues/:venue_id` matches
-  `/venues/42`, and the controller reads it as `$_GET['venue_id']`.
-- Matching is per segment, so `/venues/:venue_id` will **not** match
-  `/venues/42/games`. Register that as its own route.
-- Trailing slashes don't matter: `/venues` and `/venues/` are the same route.
-- No route match produces a 404 and the `www/views/404.php` view.
-- A path that exists but not for that method - `POST` to a `GET`-only route -
-  produces a 405 and `www/views/405.php`, plus an `Allow` header listing the
-  methods that do work. Worth knowing when a form submission lands somewhere
-  unexpected: a 405 means the path was right and the method wasn't.
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/login` | Look up a member by email or cell number |
+| `GET` | `/api/member?id=` | Member profile, preferred venues and connections |
+| `GET` | `/api/wishlist?member_id=` | A member's wishlist, with featured venues per game |
+| `GET` | `/api/games?search=` | Search games by title |
+| `POST` | `/api/wishlist` | Add a game to a member's wishlist |
+| `DELETE` | `/api/wishlist/:game_id?member_id=` | Remove a game from the wishlist |
+| `GET` | `/api/players/:game_id?member_id=` | Connections who also want a game |
+| `POST` | `/api/plays` | Validate and save a play, with its players, in a transaction |
 
-### Rendering a view - `view()`
+Admin pages (session required, except the login page):
 
-A controller's last act is to hand off to a view:
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `GET` / `POST` | `/admin` | Login form and submission |
+| `GET` | `/admin/dashboard` | Analytics dashboard |
+| `GET` | `/admin/members` | Member list (`?plan=` and `?sort=`) |
+| `GET` | `/admin/venues` | Venue list (`?venue=` for featured games) |
+| `POST` | `/admin/venues/add` | Add a featured game to a venue |
+| `GET` | `/admin/venues/remove` | Remove a featured game from a venue |
+| `GET` | `/admin/logout` | End the session |
 
-```php
-$page_title = "All venues";
-$venues = $queries->all_venues();
-
-view('venues/index', [
-    'page_title' => $page_title,
-    'venues' => $venues,
-]);
-```
-
-`view($relative_path, $data)` roots the path at `www/views/` and adds the
-`.php`, so `view('venues/index')` renders `www/views/venues/index.php`. Each
-key in `$data` becomes a variable inside that view: `'venues' => $venues` is
-what lets the view write `$venues`. A view sees the data you pass it and
-nothing else, so what a page depends on is stated in one place.
-
-Pass your data **raw**. The view escapes each value with `e()` at the moment
-it echoes it - see [Output escaping](#output-escaping). The controller
-doesn't escape, because only the view knows the context a value lands in
-(page text, an attribute, a URL), and escaping depends on that context.
-
-Write the array's keys yourself. Passing a user-controlled array straight
-through - `view('some/page', $_GET)` - would let a request invent variables
-inside your view, which is the one way to misuse this function. The _values_
-you pass can be untrusted (that's what `e()` is for); the _keys_ must be
-yours.
-
-Render with `view()` rather than `require`-ing a view file yourself. It is the
-one sanctioned way to render a page, and `npm run check` flags a controller
-that reaches for `require` instead.
-
-### Partials - reusing a fragment of markup
-
-A **partial** is a view included from inside another view. Because `view()` is
-just a function, a view can call it too, to drop a shared fragment of markup
-into itself. Anything you'd otherwise copy onto every page - a site header, the
-document `<head>`, a navigation bar - goes in one file under
-`www/views/partials/` and is included wherever it's needed.
-
-You include a partial the same way a controller renders a page - with `view()`:
-
-```php
-<?php view('partials/document-head', [
-    'page_title' => $page_title,
-    'stylesheet' => '/styles/app.css',
-]); ?>
-```
-
-The data a partial sees is passed in **explicitly**, in that second argument,
-exactly like any other view. Each `view()` call runs in its own scope, so a
-partial sees only what you hand it - not whatever variables the surrounding
-view happens to have. That's a feature: a partial's inputs are named right
-where it's used, so what it depends on is never a guess. And, like any view, a
-partial escapes every value it echoes with `e()`.
-
-`www/views/partials/document-head.php` is a worked example. It renders the
-document `<head>`, and both `www/views/app/index.php` and `www/views/404.php`
-include it, each passing the title and stylesheet that page needs.
-
-### A note on naming
-
-Methods here are `snake_case` (`close_connection`, `url_path_matches`) rather
-than the `camelCase` you'll see in PSR-12 and in most PHP you find online.
-That's a deliberate house style for this course, not an oversight - but it is
-a local convention, and code you write outside this project should follow the
-wider one.
-
-### Database - `www/core/DatabaseHelper.php`
-
-**Optional.** The template runs fine with no database at all, and nothing is
-opened until your code asks for data. If your project doesn't store anything,
-skip this section entirely.
-
-If it does, design your tables in `database/schema.sql` and build the database
-with `php database/build.php`. The database file itself is not committed - see
-[database/README.md](database/README.md) for why, and for how to point at a
-different database file.
-
-Every query goes through `run()`, and every value goes in as a parameter -
-never concatenated into the SQL string. This is what makes SQL injection
-hard to write by accident.
-
-```php
-$statement = $this->db_helper->run(
-    "SELECT * FROM games WHERE year_published = ? AND play_time_minutes <= ?",
-    [$year, $max_minutes]
-);
-
-$games = $statement->fetchAll();
-```
-
-Write your queries as methods on `DatabaseQueries` in
-`www/queries/DatabaseQueries.php`.
-
-### Output escaping
-
-Every value that came from a user, a database, or an API gets escaped on its
-way into a page:
-
-```php
-<p><?= e($game['title']) ?></p>
-```
-
-Two things `e()` cannot do for you:
-
-1. **Quote your attributes.** `<div class=<?= e($x) ?>>` is still
-   exploitable; `<div class="<?= e($x) ?>">` is not.
-2. **Make a URL safe.** `javascript:alert(1)` contains no special characters,
-   so `e()` passes it through untouched. Check the scheme yourself before
-   putting a value in an `href` or `src`.
-
-## The rules
-
-Your project must be built on this framework. Concretely:
-
-**You own, and are expected to add to:**
-
-- `www/controllers/`, `www/views/`, `www/routes/`
-- `www/public/js/`, `www/public/styles/`
-- `www/queries/DatabaseQueries.php` - add all the query methods you like
-- `database/` - your own schema and data
-- New helper functions in `www/coretools.php`
-
-**Do not change:**
-
-- `www/core/Router.php`
-- `www/core/DatabaseHelper.php`
-
-**Do not add dependencies of any kind, with one exception for CSS.** No
-Composer, no `vendor/`, no npm packages in dependencies, no CDN `<script>`
-tags. Every line of JavaScript your project runs is either in this framework
-or written by you.
-
-The exception: you may load a CSS framework from a CDN with a
-`<link rel="stylesheet">`. Styling is not behaviour, and a framework saves you
-time that is better spent elsewhere. What you may not do is use that
-framework's JavaScript - most of them ship a bundle for dropdowns, modals and
-the like, and none of it is permitted here. If a component only works when you
-also include its script, build it yourself instead.
-
-This is the rule most likely to be broken by accident: search results and AI assistants will confidently suggest Composer, PSR-4 autoloading, and Laravel patterns, because that is what most PHP code looks like. None of it applies here.
-
-Run `npm run check` before you submit. It checks the rules above
-mechanically, and it is the same check CI runs on every push. A green check
-is not a guarantee of a good mark, but a red one is a problem you want to
-find now rather than at grading.
-
-## Checks you can run
+## Project structure
 
 ```
-npm run check         # framework rules: no dependencies, escaping, core untouched
-npm run lint:php      # syntax-check every PHP file
-npm run smoke         # boot the server and confirm it responds correctly
-
-npm run lint          # ESLint: find problems in your JavaScript
-npm run lint:fix      # ...and fix the ones that can be fixed automatically
-
-npm run format        # Prettier: lay your JS and CSS out consistently
-npm run format:check  # ...report without changing anything
+www/
+  public/        Document root: index.php front door, js/app.js, styles/
+  routes/        web.php (pages) and api.php (JSON endpoints)
+  controllers/   admin/, api/ and app/: one file per route
+  views/         app/ (public), admin/ (restricted), partials/ (shared fragments)
+  queries/       DatabaseQueries.php: one method per question asked of the database
+  core/          Router and DatabaseHelper (from the course starter)
+  config/        Database location
+  coretools.php  Global helpers: e(), view(), redirect(), ...
+database/        schema.sql, seed.sql, build.php (kept outside the web root)
+scripts/         Repository checks (also run in CI) and hash-password.php
+docs/            Screenshots (and GIFs)
+.github/         CI workflow
 ```
 
-**Linting and formatting are separate jobs.** ESLint looks for things that are
-wrong - an unused variable, `==` where you meant `===`, a `body` on a GET
-request. Prettier decides where the spaces go and has no opinion about
-correctness. Keeping them apart means a lint error always signals a real
-problem rather than a misplaced comma.
+A request travels: `index.php` → router (`routes/`) → controller → query methods → view.
 
-ESLint is configured in `eslint.config.js`. If you find advice online that
-mentions a `.eslintrc.json`, it's describing a format that was removed in
-ESLint 10 and will not work here.
+## Testing and code quality
+
+```bash
+npm run check         # framework rules: no dependencies, output escaping, core untouched
+npm run lint:php      # php -l on every PHP file
+npm run smoke         # boots the server and checks responses
+npm run lint          # ESLint on the JavaScript
+npm run format:check  # Prettier check on JS and CSS
+```
+
+CI runs the framework check and the smoke test on every push. The smoke test expects that no database file exists yet, so delete `database/app.db` before running it locally.
+
+## Design decisions
+
+- **Security:** every database value is a bound parameter; every value echoed into a view goes through `e()`; admin routes are session-restricted; passwords are stored as bcrypt digests (cost 15); the database lives outside the web root.
+- **State:** the public app keeps its view state in memory and caches only the wishlist in `localStorage`. The admin portal keeps authentication in the server session and shows "last login" once through a cookie.
+- **No client-side JavaScript in the admin portal:** the charts are pure CSS driven by a `--pct` custom property set from PHP.
+- **Atomic writes:** logging a play inserts into `plays` and `play_players` inside one transaction, rolled back on any failure.
+- **One design system:** `theme.css` holds the palette and tokens loaded by both apps, so a colour change happens in one place.
+
+## Known limitations and next steps
+
+- The public API is unauthenticated by design (members log in by email or cell number only), and the admin "remove featured game" action is a plain link, so there are no CSRF tokens. A production version would add real member authentication and POST/DELETE actions with tokens.
+- There is no login rate limiting.
+- PHP's built-in server is for development only: it handles one request at a time and shows full errors in the browser. A deployed version would sit behind Apache or nginx with PHP-FPM and error display switched off.
+- SQLite suits a single-server demo; a multi-server deployment would move to a client-server database.
 
 ## Troubleshooting
 
-**The page loads but has no styling, or images 404.** The static-file check
-at the top of `www/public/index.php` has been removed or broken. See "What
-that command means" above.
+| Symptom | Fix |
+| --- | --- |
+| `could not find driver` | Enable `extension=pdo_sqlite` in `php.ini` (`php --ini` shows where). |
+| `No SQLite database file here` | Run `php database/build.php`. |
+| `Failed to listen on localhost:8000` | The port is busy; use `-S localhost:8001`. |
+| Page loads without styling | The static-file check at the top of `www/public/index.php` was changed. |
+| Smoke test fails about a database file | Delete `database/app.db` and run it again. |
 
-**`Failed to listen on localhost:8000`.** Something is already using that
-port - often a server you started earlier and left running. Use a different
-port (`-S localhost:8001`) or stop the other process.
+## Acknowledgements
 
-**`could not find driver`.** `pdo_sqlite` isn't enabled. Find your `php.ini`
-with `php --ini` and uncomment the `extension=pdo_sqlite` line.
-
-**`No SQLite database file here`.** Your code asked for data but no database
-has been built yet. Run `php database/build.php`, or - if your project doesn't
-store anything - stop constructing `DatabaseQueries`. See
-[database/README.md](database/README.md).
-
-**A blank white page.** Almost always a PHP syntax error. Run
-`npm run lint:php`, and look at the terminal where the server is running -
-errors are printed there.
-
-**Changes don't appear.** Make sure you're editing the file the route
-actually points at, then hard-reload (Ctrl+Shift+R / Cmd+Shift+R) in case the
-browser cached a stylesheet.
+The PHP micro-framework (router, database helper, view helpers), the check scripts and the CI setup come from a small starter template supplied with the course, released under the MIT License (see [`LICENSE-STARTER-TEMPLATE`](LICENSE-STARTER-TEMPLATE)). The application built on top of it is my own work: the database design and queries, the admin portal, the public app, the styling and the documentation.
 
 ## License
 
-The template is MIT licensed - see [LICENSE](LICENSE). Use it, change it, keep
-it in your portfolio, take it to a job.
+Copyright (c) 2026 Money Mann. All rights reserved. The source is public for review and local evaluation; see [`LICENSE`](LICENSE) for exactly what is and isn't permitted. The starter-template files remain under their MIT license.
 
-That covers **this template**. It says nothing about the project you build on
-top of it: your own code is yours, and you can license it however you like, or
-not at all.
+## Contact
 
-## Known limitations
-
-These are deliberate. They keep the framework small enough to read.
-
-- **The built-in server handles one request at a time.** A page that fires
-  several `fetch()` calls gets them answered in sequence, not in parallel, and
-  a slow query blocks everything behind it. This is worth remembering in the
-  second half of the course, when a page that feels frozen is usually this
-  and not a bug in your JavaScript.
-- **This server is for development only.** It is not built to be exposed to
-  a network.
-- **Path parameters arrive in `$_GET`**, alongside real query-string values.
-- **Errors are shown in full in the browser**, which is useful while
-  developing and would not be acceptable on a public site.
+Money Mann · [LinkedIn](https://www.linkedin.com/in/money-mann) · [GitHub](https://github.com/money23mann) · mannmoney282@gmail.com

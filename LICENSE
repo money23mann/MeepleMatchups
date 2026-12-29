@@ -1,21 +1,37 @@
-MIT License
+MeepleMatchups
+Copyright (c) 2026 Money Mann. All rights reserved.
 
-Copyright (c) 2026 Jordan Pratt and Mount Royal University
+This repository is public so that employers, recruiters and collaborators can
+review my work. Within that purpose, you may:
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+  - read and browse the source code;
+  - clone the repository and run it locally to evaluate it;
+  - fork the repository on GitHub, as GitHub's Terms of Service allow.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Without my prior written permission, you may NOT:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+  - copy, reuse or adapt my original code, database design, seed data,
+    styling or documentation in another project, commercial or not;
+  - redistribute, sublicense, sell or host the project or any part of it;
+  - present this work, or any part of it, as your own.
+
+"My original work" means everything in this repository except the third-party
+material described below.
+
+THIRD-PARTY MATERIAL
+
+This project was built on a small PHP starter framework supplied with a
+university course. The starter files (the framework in www/core/, the helper
+functions in www/coretools.php, database/build.php, the scripts/ folder, and
+the build, lint and CI configuration files) are licensed under the MIT License,
+which is reproduced in the file LICENSE-STARTER-TEMPLATE. Those files remain
+under that license. Nothing in this notice restricts what that license allows
+for them.
+
+NO WARRANTY
+
+The software is provided "as is", without warranty of any kind. The demo
+accounts and data in this repository are fictional.
+
+To request permission for any use not listed above, contact me through the
+details on my GitHub profile.
