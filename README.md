@@ -13,34 +13,92 @@ MeepleMatchups was built as the capstone project for a third-year web developmen
 - **Public app:** a mobile-first single-page app in vanilla JavaScript, with no frameworks and no libraries.
 - **Admin portal:** a PHP site with session-based authentication and an analytics dashboard, with no client-side JavaScript.
 
-## GIF Demos
+## Demo
 
-![Public app demo](docs/gifs/public-app-demo.gif)
-![Admin portal demo](docs/gifs/admin-portal-demo.gif)
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <img src="docs/gifs/public-app-demo.gif" alt="Public app demo" width="260"><br>
+      <sub><b>Public app</b> (phone)</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/gifs/admin-portal-demo.gif" alt="Admin portal demo" width="560"><br>
+      <sub><b>Admin portal</b></sub>
+    </td>
+  </tr>
+</table>
 
 ## Screenshots
 
-**Admin portal**
-
-![Admin dashboard](docs/screenshots/admin-dashboard.png)
-
-**Public app** (375px-wide phone layout)
+### Admin portal
 
 <p align="center">
-  <img src="docs/screenshots/public-dashboard.png" alt="Member dashboard with wishlist" width="260">
-  <img src="docs/screenshots/public-find-player.png" alt="Find a Player results" width="260">
-  <img src="docs/screenshots/public-log-play.png" alt="Log a Play dialog" width="260">
+  <img src="docs/screenshots/admin-dashboard.png" alt="Admin dashboard" width="800">
 </p>
+
+### Public app (375px phone layout)
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/public-dashboard.png" alt="Member dashboard with wishlist" width="250"><br>
+      <sub>Dashboard</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/public-find-player.png" alt="Find a Player results" width="250"><br>
+      <sub>Find a Player</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/public-log-play.png" alt="Log a Play dialog" width="250"><br>
+      <sub>Log a Play</sub>
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary>All pages</summary>
 
-| Public app | Admin portal |
-| --- | --- |
-| ![Login](docs/screenshots/public-login.png) | ![Login](docs/screenshots/admin-login.png) |
-| ![Add a game](docs/screenshots/public-add-game.png) | ![Members](docs/screenshots/admin-members.png) |
-| | ![Venues](docs/screenshots/admin-venues.png) |
-| | ![Featured games](docs/screenshots/admin-venue-featured-games.png) |
+<br>
+
+**Public app**
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/public-login.png" alt="Public login" width="250"><br>
+      <sub>Login</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/public-add-game.png" alt="Add a game search" width="250"><br>
+      <sub>Add a game</sub>
+    </td>
+  </tr>
+</table>
+
+**Admin portal**
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/admin-login.png" alt="Admin login" width="400"><br>
+      <sub>Login</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/admin-members.png" alt="Member data" width="400"><br>
+      <sub>Member data</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/admin-venues.png" alt="Venue listings" width="400"><br>
+      <sub>Venue listings</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/admin-venue-featured-games.png" alt="Featured games at a venue" width="400"><br>
+      <sub>Featured games</sub>
+    </td>
+  </tr>
+</table>
 
 </details>
 
